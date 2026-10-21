@@ -1,7 +1,8 @@
 // ThemeMenu.jsx
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import PropTypes from 'prop-types';
 import {HeaderMenu} from "./HeaderMenu.jsx";
+import {useStoredState} from "../storage/useStoredState.js";
 
 const ThemeIcon = (props) => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" {...props}>
@@ -12,24 +13,17 @@ const ThemeIcon = (props) => (
 );
 
 export function ThemeMenu({themes = ['same as system', 'light', 'dark', 'ocean', 'forest', 'grape']}) {
-    const [theme, setTheme] = useState('system');
-
-    // Use LocalStorage to persist the theme choice when page reloades...
-    const applyTheme = (value) => {
-        setTheme(value);
-        localStorage.setItem('theme', value);
-        const root = document.documentElement;
-        if (value === 'system') {
-            root.removeAttribute('data-theme'); // fall back to prefers-color-scheme
-        } else {
-            root.setAttribute('data-theme', value);
-        }
-    };
+    // Persisted via localStore (also updated by sync); the DOM follows the stored value
+    const [theme, applyTheme] = useStoredState('theme', 'system', {raw: true});
 
     useEffect(() => {
-        let initial = localStorage.getItem('theme') || 'system';
-        applyTheme(initial);
-    }, []);
+        const root = document.documentElement;
+        if (theme === 'system') {
+            root.removeAttribute('data-theme'); // fall back to prefers-color-scheme
+        } else {
+            root.setAttribute('data-theme', theme);
+        }
+    }, [theme]);
 
     return (
         <HeaderMenu

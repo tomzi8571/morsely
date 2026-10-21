@@ -1,0 +1,38 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.25rem;
+}
+
+.form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg, transparent);
+    color: var(--text);
+    font-size: var(--fs-base);
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.actions button {
+    border: 1px solid var(--border);
+}
+
+.status {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+.error {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85em;
+    color: var(--danger, #c0392b);
+}

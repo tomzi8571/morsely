@@ -158,6 +158,42 @@ I hope I figured it out, today, as you read this right now 😉
   - Replace with your repo name if different.
 
 
+## Optional account sync (progress across browsers)
+
+By default progress lives only in the browser's `localStorage`. Optionally, users can sign in with a
+user ID + password and their progress is synced through a storage backend. Without a configured (or
+reachable) backend the app behaves exactly as before: no account menu, everything local.
+
+- Code: `src/storage/` (`localStore.js` local source of truth, `merge.js`, `useSync.js`, and
+  `backends/` with one adapter per backend behind the interface in `backends/types.js`).
+- Backend is chosen at build time with `VITE_STORAGE_BACKEND` (see `.env.example`). Unselected adapters and their
+  SDKs are not part of the bundle.
+- Merge rule: the more recently changed progress wins, the highscore is the max of both.
+- Sync failures (offline, backend down) never break the app, progress stays local and is retried.
+
+### Firebase backend (free Spark tier, no server code)
+1. Create a Firebase project, enable Authentication -> Email/Password and create a Firestore database.
+2. Publish the rules from `firestore.rules` (each user can only access `users/<their uid>`).
+3. Add a web app, copy its config into `VITE_FIREBASE_*` (these values are public by design).
+4. Authentication -> Settings -> Authorized domains: add `morsely.netlify.app`, `tomzi8571.github.io`
+   and any Netlify preview domain.
+5. Build with `VITE_STORAGE_BACKEND=firebase`.
+
+The user ID is mapped to a pseudo e-mail (`<id>@morsely.app`), no mail is sent. There is no password
+reset in this version: a forgotten password means a lost account.
+
+### Trying it without a backend
+`VITE_STORAGE_BACKEND=demo npm run dev` enables a fake backend that keeps the "remote" data in localStorage.
+
+### Deploying independently of production
+Production keeps `VITE_STORAGE_BACKEND` unset. To try the feature, deploy a Netlify preview
+(`npm run deploy:netlify:preview`) built with the variables above set. `deploy:gh` always publishes the
+production GitHub Pages site, so do not run it from a feature branch.
+
+### Adding another backend
+Create `src/storage/backends/<name>.js` implementing the interface in `backends/types.js`, and add one
+`if (__STORAGE_BACKEND__ === '<name>')` branch in `backends/index.js`.
+
 # Next
 [Release Notes](docs/RELEASE_NOTES.md)
 [Ideas](docs/IDEAS.md)

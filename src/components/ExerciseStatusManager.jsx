@@ -1,7 +1,10 @@
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useState} from "react";
 import PropTypes from "prop-types";
 import { getLogger } from '../logger';
 import {ExerciseStatus} from "./ExcerciseStatus.jsx";
+import {useStoredState} from "../storage/useStoredState.js";
+
+const DEFAULT_STATISTICS = {streak: 0, high: 0};
 
 export function ExerciseStatusManager(exerciseStatus, viewport) {
     const logger = getLogger('ExerciseStatusManager');
@@ -10,26 +13,7 @@ export function ExerciseStatusManager(exerciseStatus, viewport) {
     const [revealed, setRevealed] = useState(false);
     const [keyboard, setKeyboard] = useState("");
     const [wordSuccessfullyGuessed, setWordSuccessfullyGuessed] = useState(false);
-    const [statistics, setStatistics] = useState({streak: 0, high: 0});
-
-    useEffect(() => {
-        let initialStats = null
-        try {
-            initialStats = JSON.parse(localStorage.getItem('exerciseStatistics'))
-            logger.debug("Loading statistics from local storage", initialStats);
-        } catch (e) {
-            logger.error("Error parsing local storage", e);
-        }
-        if (initialStats === null) {
-            initialStats = {streak: 0, high: 0};
-        }
-        setStatistics(initialStats);
-    }, []);
-
-    useEffect(() => {
-        localStorage.setItem('exerciseStatistics', JSON.stringify(statistics));
-        logger.debug("Saving statistics", statistics);
-    }, [statistics]);
+    const [statistics, setStatistics] = useStoredState('exerciseStatistics', DEFAULT_STATISTICS);
 
     const resetForNext = useCallback(() => {
         setKeyboard("");

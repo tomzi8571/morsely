@@ -1,7 +1,7 @@
 {
   "name": "morsely",
   "private": true,
-  "version": "25.9.10.19",
+  "version": "26.10.21.4",
   "type": "module",
   "scripts": {
     "prebuild": "node scripts/set-version-env.cjs",
@@ -16,6 +16,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "firebase": "^13.0.0",
     "loglevel": "^1.9.2",
     "prop-types": "^15.8.1",
     "react": "^19.1.1",

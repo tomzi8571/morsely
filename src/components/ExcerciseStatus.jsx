@@ -1,36 +1,18 @@
 import {ExamplesPropType} from "./Examples.jsx";
-import {useEffect, useState} from "react";
 import {getLogger} from '../logger';
+import {useStoredState} from "../storage/useStoredState.js";
+
+const DEFAULT_STATUS = {session: 0, progression: 0, exercise: 0};
 
 export function ExerciseStatus(examples) {
     const logger = getLogger('ExcerciseStatus');
-    const [status, setStatus] = useState({session: 0, progression: 0, exercise: 0});
+    // Persisted via localStore; also updated when a sync brings in progress from another browser
+    const [status, setStatus] = useStoredState('exerciseStatus', DEFAULT_STATUS);
     // Normalize to an array for indexing logic
     const sessions = Array.isArray(examples) ? examples : Object.values(examples || {});
     const progressions = sessions[status?.session]?.progressions || [];
     const currentProgression = progressions[status?.progression] || {words: []};
     const currentWords = currentProgression.words || [];
-
-    // Load the status from local storage only the first time when the component is mounted
-    useEffect(() => {
-        let initialStatus = null
-        try {
-            initialStatus = JSON.parse(localStorage.getItem('exerciseStatus'))
-            logger.debug("Loading status from local storage", initialStatus);
-        } catch (e) {
-            logger.error("Error parsing local storage", e);
-        }
-        if (initialStatus === null) {
-            initialStatus = {session: 0, progression: 0, exercise: 0};
-        }
-        setStatus(initialStatus);
-    }, []);
-
-    // Update the local storage whenever the status changes
-    useEffect(() => {
-        logger.debug("Saving status to local storage", status);
-        localStorage.setItem('exerciseStatus', JSON.stringify(status));
-    }, [status]);
 
     const previousSession = () => {
         setStatus(decrementSession());

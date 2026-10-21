@@ -12,6 +12,8 @@ import {SessionMenu} from "./components/SessionMenu.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
 import {SettingsMenu} from "./components/SettingsMenu.jsx";
+import {AccountMenu} from "./components/AccountMenu.jsx";
+import {useSync} from "./storage/useSync.js";
 import {StreakIcon} from "./components/StreakIcon.jsx";
 import {HighscoreIcon} from "./components/HighscoreIcon.jsx";
 import {NavigationBar} from './components/NavigationBar.jsx';
@@ -43,6 +45,8 @@ export function App({examples = Examples()}) {
     const shouldAutoFocus = shouldAutoFocusInput();
 
     const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport);
+    // Optional account sync; without a configured backend this is a no-op and everything stays local
+    const sync = useSync();
 
     useEffect(() => {
         exerciseStatusManager.setKeyboard('');
@@ -115,6 +119,7 @@ export function App({examples = Examples()}) {
                                      onSelectSession={exerciseStatusManager.selectSession}
                                      refocusOnClose={shouldAutoFocus}/>
                         <SettingsMenu refocusOnClose={shouldAutoFocus}/>
+                        <AccountMenu sync={sync} refocusOnClose={shouldAutoFocus}/>
                         <span className="header-bar-icons">
                             <StreakIcon value={exerciseStatusManager.statistics.streak}/>
                             <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
