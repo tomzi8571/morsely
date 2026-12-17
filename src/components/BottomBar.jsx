@@ -11,11 +11,12 @@ const HomeIcon = () => (
 );
 
 // Bottom navigation: home (level overview) and settings menu, spread evenly.
-export function BottomBar({onHome, refocusOnClose}) {
+export function BottomBar({onHome, refocusOnClose, current = false}) {
     return (
         <nav className={`${styles.bar} allowClick`} aria-label="Main navigation">
             <div className={styles.slot}>
                 <button type="button" className={styles.homeButton} onClick={onHome}
+                        aria-current={current ? 'page' : undefined}
                         aria-label="Home (level overview)" title="Home (level overview)">
                     <HomeIcon/>
                 </button>
@@ -30,4 +31,5 @@ export function BottomBar({onHome, refocusOnClose}) {
 BottomBar.propTypes = {
     onHome: PropTypes.func.isRequired,
     refocusOnClose: PropTypes.bool,
+    current: PropTypes.bool,
 };
