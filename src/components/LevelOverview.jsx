@@ -6,17 +6,39 @@ import styles from './LevelOverview.module.css';
 const ROW_HEIGHT = 104; // constant vertical distance between exercise icons
 const WIDTH = 320;
 const NODE = 72;
-const WAVE = [0, 44, 64, 44, 0, -44, -64, -44]; // horizontal offsets, repeating
 
-const centerX = (i) => WIDTH / 2 + WAVE[i % WAVE.length];
+// Each level has its own trail shape. Every shape starts and ends at offset 0 so the
+// first and last icon of every level sit on the same horizontal position.
+const SHAPES = [
+    {amp: 64, harmonic: 1, dir: 1},   // bulges right
+    {amp: 56, harmonic: 1, dir: -1},  // bulges left
+    {amp: 60, harmonic: 2, dir: 1},   // S-curve starting right
+    {amp: 52, harmonic: 2, dir: -1},  // S-curve starting left
+    {amp: 72, harmonic: 1, dir: -1},
+    {amp: 48, harmonic: 2, dir: 1},
+];
+
+const centerX = (level, i, count) => {
+    const {amp, harmonic, dir} = SHAPES[level % SHAPES.length];
+    const t = count > 1 ? i / (count - 1) : 0;
+    return WIDTH / 2 + dir * amp * Math.sin(Math.PI * harmonic * t);
+};
 const centerY = (i) => ROW_HEIGHT * i + ROW_HEIGHT / 2;
 
 function ExerciseIcon({label, done}) {
     return (
         <svg className={styles.nodeIcon} viewBox="0 0 72 72" aria-hidden="true">
-            <circle cx="36" cy="36" r="32" fill="var(--accent)"/>
-            <circle cx="36" cy="36" r="32" fill="none" stroke="rgba(0,0,0,0.18)" strokeWidth="4"/>
-            <text x="36" y="42" textAnchor="middle" fontSize="18" fontWeight="700"
+            <defs>
+                <radialGradient id="exercise-face" cx="35%" cy="25%" r="85%">
+                    <stop offset="0" style={{stopColor: 'color-mix(in srgb, var(--accent) 65%, white)'}}/>
+                    <stop offset="0.55" style={{stopColor: 'var(--accent)'}}/>
+                    <stop offset="1" style={{stopColor: 'color-mix(in srgb, var(--accent) 80%, black)'}}/>
+                </radialGradient>
+            </defs>
+            <circle cx="36" cy="40" r="30" style={{fill: 'color-mix(in srgb, var(--accent) 55%, black)'}}/>
+            <circle cx="36" cy="33" r="30" fill="url(#exercise-face)"/>
+            <ellipse cx="30" cy="14" rx="12" ry="5" fill="#fff" opacity="0.3"/>
+            <text x="36" y="39" textAnchor="middle" fontSize="18" fontWeight="700"
                   fill="var(--accent-contrast)">{label}</text>
             {done && (
                 <g>
@@ -31,9 +53,9 @@ function ExerciseIcon({label, done}) {
 
 ExerciseIcon.propTypes = {label: PropTypes.string, done: PropTypes.bool};
 
-function trailPath(i) {
-    const x1 = centerX(i), y1 = centerY(i);
-    const x2 = centerX(i + 1), y2 = centerY(i + 1);
+function trailPath(level, i, count) {
+    const x1 = centerX(level, i, count), y1 = centerY(i);
+    const x2 = centerX(level, i + 1, count), y2 = centerY(i + 1);
     const mid = (y1 + y2) / 2;
     return `M${x1} ${y1} C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}`;
 }
@@ -75,7 +97,7 @@ export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop
                         <svg className={styles.trailSvg} viewBox={`0 0 ${WIDTH} ${ROW_HEIGHT * level.progressions.length}`}
                              preserveAspectRatio="none" aria-hidden="true">
                             {level.progressions.slice(0, -1).map((_, p) => (
-                                <path key={p} d={trailPath(p)}
+                                <path key={p} d={trailPath(s, p, level.progressions.length)}
                                       className={`${styles.segment} ${isCompleted(s, p) ? styles.segmentDone : ''}`}
                                       vectorEffect="non-scaling-stroke"/>
                             ))}
@@ -91,7 +113,7 @@ export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop
                                     ref={isNext ? nextRef : null}
                                     className={`${styles.node} ${stateClass}`}
                                     style={{
-                                        left: `${((centerX(p) - NODE / 2) / WIDTH) * 100}%`,
+                                        left: `${((centerX(s, p, level.progressions.length) - NODE / 2) / WIDTH) * 100}%`,
                                         top: centerY(p) - NODE / 2,
                                     }}
                                     aria-label={`Level ${s + 1}, exercise ${p + 1}: ${progression.introduced}${done ? ', finished' : ''}`}
