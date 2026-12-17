@@ -11,7 +11,7 @@ Headers read "Level 1: …", are centred, and use a large font and generous padd
 ### Solution
 - Rename "Level N:" to "Unit N -" (dash instead of colon).
 - Left-align the header text.
-- Smaller title font (`--fs-sm`) and smaller padding (`--space-2` / `--space-3`).
+- Smaller, lighter title font (`--fs-sm`, weight 500) and smaller padding (`--space-2` / `--space-3`).
 
 ## Acceptance criteria
 - Every header reads "Unit N - <description>", left aligned.

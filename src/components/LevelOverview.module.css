@@ -23,6 +23,7 @@
 .levelTitle {
     margin: 0;
     font-size: var(--fs-sm);
+    font-weight: 500;
     line-height: 1.25;
 }
 
