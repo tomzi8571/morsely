@@ -91,7 +91,7 @@ export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop
             {levels.map((level, s) => (
                 <section className={styles.level} key={s} aria-labelledby={`level-${s}`}>
                     <header className={styles.levelHeader}>
-                        <h2 className={styles.levelTitle} id={`level-${s}`}>Level {s + 1}: {level.description}</h2>
+                        <h2 className={styles.levelTitle} id={`level-${s}`}>Unit {s + 1} - {level.description}</h2>
                         {level.subtitle && <p className={styles.levelSubject}>{level.subtitle}</p>}
                     </header>
                     <div className={styles.trail} style={{height: ROW_HEIGHT * level.progressions.length}}>
