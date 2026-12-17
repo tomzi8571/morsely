@@ -47,11 +47,12 @@ export function App({examples = Examples()}) {
 
     const [view, setView] = useState('overview');
     const overviewScroll = useRef(null);
+    const [lastLesson, setLastLesson] = useState(null); // {s, p} of the lesson played last
+    const [homeToken, setHomeToken] = useState(0);
     const {isCompleted, markCompleted, getStars, recordStars} = useLessonProgress();
 
     const [lessonResult, setLessonResult] = useState({accuracy: 100, correct: 0, total: 0});
     const lessonLabel = Object.values(examples)[exerciseStatus.status.session]?.progressions?.[exerciseStatus.status.progression]?.introduced;
-    const goHome = () => setView('overview');
 
     const handleLessonComplete = (result) => {
         markCompleted(exerciseStatus.status.session, exerciseStatus.status.progression);
@@ -62,10 +63,17 @@ export function App({examples = Examples()}) {
 
     const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete: handleLessonComplete});
 
+    const goHome = () => {
+        overviewScroll.current = null; // ignore the old position, jump to the last lesson instead
+        setHomeToken((t) => t + 1);
+        setView('overview');
+    };
+
     const startLesson = (session, progression) => {
         exerciseStatus.selectLesson(session, progression);
         exerciseStatusManager.setKeyboard('');
         exerciseStatusManager.startLesson(session, progression);
+        setLastLesson({s: session, p: progression});
         setView('play');
     };
 
@@ -161,12 +169,14 @@ export function App({examples = Examples()}) {
                         getStars={getStars}
                         onSelect={startLesson}
                         initialScrollTop={overviewScroll.current}
+                        focus={lastLesson}
+                        scrollToken={homeToken}
                         onScrollChange={(top) => {
                             overviewScroll.current = top;
                         }}
                     />
                     <div className='footer'>
-                        <BottomBar onHome={() => setView('overview')} current/>
+                        <BottomBar onHome={goHome} current/>
                     </div>
                 </div>
             </>
@@ -224,7 +234,7 @@ export function App({examples = Examples()}) {
                 <Progression status={exerciseStatus}/>
                 <div className='footer'>
                     <BottomBar
-                        onHome={() => setView('overview')}
+                        onHome={goHome}
                         refocusOnClose={shouldAutoFocus}
                     />
                 </div>
