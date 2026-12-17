@@ -142,6 +142,9 @@ export function App({examples = Examples()}) {
                             overviewScroll.current = top;
                         }}
                     />
+                    <div className='footer'>
+                        <BottomBar onHome={() => setView('overview')} current/>
+                    </div>
                 </div>
             </>
         );

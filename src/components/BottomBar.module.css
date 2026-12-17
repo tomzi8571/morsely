@@ -38,6 +38,7 @@
     cursor: pointer;
 }
 
+.homeButton[aria-current='page'],
 .homeButton:hover {
     color: var(--accent, #0ea5e9);
 }
