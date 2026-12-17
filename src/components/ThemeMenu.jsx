@@ -11,7 +11,7 @@ const ThemeIcon = (props) => (
     </svg>
 );
 
-export function ThemeMenu({themes = ['same as system', 'light', 'dark', 'ocean', 'forest', 'grape']}) {
+export function ThemeMenu({themes = ['same as system', 'light', 'dark', 'ocean', 'forest', 'grape'], placement = 'down'}) {
     const [theme, setTheme] = useState('system');
 
     // Use LocalStorage to persist the theme choice when page reloades...
@@ -37,6 +37,7 @@ export function ThemeMenu({themes = ['same as system', 'light', 'dark', 'ocean',
             summaryAriaLabel="Theme"
             summaryIcon={<ThemeIcon/>}
             defaultOpen={false}
+            placement={placement}
         >
             {themes.map((theme) => (
                 <button
@@ -53,5 +54,6 @@ export function ThemeMenu({themes = ['same as system', 'light', 'dark', 'ocean',
 
 ThemeMenu.propTypes = {
     themes: PropTypes.arrayOf(PropTypes.string),
+    placement: PropTypes.oneOf(['down', 'up']),
 };
 

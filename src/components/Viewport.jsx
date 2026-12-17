@@ -5,6 +5,7 @@ export function Viewport(viewPortEnabled = false) {
     const [enabled, setEnabled] = useState(viewPortEnabled);
 
     useEffect(() => {
+        if (!enabled) return;
         const update = () => setSizes(computeSizes());
 
         // Respond to window resizes and orientation changes
@@ -29,7 +30,7 @@ export function Viewport(viewPortEnabled = false) {
                 vv.removeEventListener('scroll', update);
             }
         };
-    }, []);
+    }, [enabled]);
 
     const {
         layoutViewport,

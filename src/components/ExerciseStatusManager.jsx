@@ -1,13 +1,17 @@
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import PropTypes from "prop-types";
 import { getLogger } from '../logger';
 import {ExerciseStatus} from "./ExcerciseStatus.jsx";
 
-export function ExerciseStatusManager(exerciseStatus, viewport) {
+const HINT_DURATION_MS = 1000;
+
+export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete} = {}) {
     const logger = getLogger('ExerciseStatusManager');
     // Set log level for this component (can be 'trace', 'debug', 'info', 'warn', 'error')
 
     const [revealed, setRevealed] = useState(false);
+    const [hintIndex, setHintIndex] = useState(null);
+    const hintTimer = useRef(null);
     const [keyboard, setKeyboard] = useState("");
     const [wordSuccessfullyGuessed, setWordSuccessfullyGuessed] = useState(false);
     const [statistics, setStatistics] = useState({streak: 0, high: 0});
@@ -30,6 +34,27 @@ export function ExerciseStatusManager(exerciseStatus, viewport) {
         localStorage.setItem('exerciseStatistics', JSON.stringify(statistics));
         logger.debug("Saving statistics", statistics);
     }, [statistics]);
+
+    const clearHint = useCallback(() => {
+        clearTimeout(hintTimer.current);
+        setHintIndex(null);
+    }, []);
+
+    // Briefly reveals the next letter the user hasn't found yet
+    const showHint = useCallback(() => {
+        const next = keyboard.length;
+        if (next >= (exerciseStatus.example ?? "").length) return;
+        clearTimeout(hintTimer.current);
+        setHintIndex(next);
+        hintTimer.current = setTimeout(() => setHintIndex(null), HINT_DURATION_MS);
+    }, [keyboard, exerciseStatus.example]);
+
+    // The hint is only valid for the current position and exercise
+    useEffect(() => {
+        clearHint();
+    }, [keyboard, exerciseStatus.example, clearHint]);
+
+    useEffect(() => () => clearTimeout(hintTimer.current), []);
 
     const resetForNext = useCallback(() => {
         setKeyboard("");
@@ -117,7 +142,11 @@ export function ExerciseStatusManager(exerciseStatus, viewport) {
                     setWordSuccessfullyGuessed(true);
                     setTimeout(() => {
                         setWordSuccessfullyGuessed(false);
-                        nextExercise();
+                        if (onLessonComplete && exerciseStatus.exercise.isLast) {
+                            onLessonComplete();
+                        } else {
+                            nextExercise();
+                        }
                     }, 1000);
                 }
             } else {
@@ -127,7 +156,7 @@ export function ExerciseStatusManager(exerciseStatus, viewport) {
                 }));
             }
         },
-        [exerciseStatus.example, nextExercise]
+        [exerciseStatus.example, exerciseStatus.exercise.isLast, nextExercise, onLessonComplete]
     );
 
     return {
@@ -136,6 +165,8 @@ export function ExerciseStatusManager(exerciseStatus, viewport) {
         keyboard,
         wordSuccessfullyGuessed,
         statistics,
+        hintIndex,
+        showHint,
 
         // handlers
         onKeyDown,

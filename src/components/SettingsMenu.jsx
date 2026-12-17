@@ -2,11 +2,11 @@ import {HeaderMenu} from "./HeaderMenu.jsx";
 import {ThemeMenu} from "./ThemeMenu.jsx";
 import PropTypes from 'prop-types';
 
-export function SettingsMenu({onSettingSelect, show = "icon", refocusOnClose = false}) {
+export function SettingsMenu({onSettingSelect, show = "icon", refocusOnClose = false, placement = "down"}) {
     const getVersion = () => `Version: ${import.meta.env.VITE_APP_VERSION || ''}`;
 
     const settings = [
-        {label: <ThemeMenu/>, value: "theme"},
+        {label: <ThemeMenu placement={placement}/>, value: "theme"},
         {label: "About", value: "about"},
         {label: getVersion(), value: "version", disabled: true}
     ];
@@ -32,7 +32,7 @@ export function SettingsMenu({onSettingSelect, show = "icon", refocusOnClose = f
             defaultOpen={false}
             show={show}
             refocusOnClose={refocusOnClose}
-            dropUp={true} // Render menu above trigger when in footer
+            placement={placement}
         >
             {settings.map((item, idx) => (
                 <button
@@ -50,4 +50,6 @@ export function SettingsMenu({onSettingSelect, show = "icon", refocusOnClose = f
 SettingsMenu.propTypes = {
     onSettingSelect: PropTypes.func,
     show: PropTypes.oneOf(['icon', 'label', 'icon_label']),
+    refocusOnClose: PropTypes.bool,
+    placement: PropTypes.oneOf(['down', 'up']),
 };

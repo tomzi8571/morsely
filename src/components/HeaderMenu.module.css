@@ -27,6 +27,11 @@
     gap: 0;
 }
 
+.menuPanelUp {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+}
+
 .menu[open] .menuPanel,
 .menu:focus-within .menuPanel {
     display: flex;

@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import './App.css'
 
 import {Sentence} from "./components/Sentence.jsx";
@@ -8,13 +8,15 @@ import {Progression} from "./components/Progression.jsx";
 import PropTypes from "prop-types";
 import {ExerciseStatus} from "./components/ExcerciseStatus.jsx";
 import {Viewport} from "./components/Viewport.jsx";
-import {SessionMenu} from "./components/SessionMenu.jsx";
+import {useAppHeight} from "./hooks/useAppHeight.js";
+import {useLessonProgress} from "./hooks/useLessonProgress.js";
+import {LevelOverview} from "./components/LevelOverview.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
-import {SettingsMenu} from "./components/SettingsMenu.jsx";
 import {StreakIcon} from "./components/StreakIcon.jsx";
 import {HighscoreIcon} from "./components/HighscoreIcon.jsx";
-import {NavigationBar} from './components/NavigationBar.jsx';
+import {RevealButton} from "./components/RevealButton.jsx";
+import {BottomBar} from './components/BottomBar.jsx';
 import {useServiceWorkerUpdater} from './components/useServiceWorkerUpdater.jsx';
 import {getLogger} from './logger';
 import MorseKeyIcon from './components/MorseKeySVG.jsx';
@@ -42,7 +44,22 @@ export function App({examples = Examples()}) {
     const keyboardCaptureRef = useRef(null);
     const shouldAutoFocus = shouldAutoFocusInput();
 
-    const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport);
+    const [view, setView] = useState('overview');
+    const overviewScroll = useRef(null);
+    const {isCompleted, markCompleted} = useLessonProgress();
+
+    const handleLessonComplete = () => {
+        markCompleted(exerciseStatus.status.session, exerciseStatus.status.progression);
+        setView('overview');
+    };
+
+    const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete: handleLessonComplete});
+
+    const startLesson = (session, progression) => {
+        exerciseStatus.selectLesson(session, progression);
+        exerciseStatusManager.setKeyboard('');
+        setView('play');
+    };
 
     useEffect(() => {
         exerciseStatusManager.setKeyboard('');
@@ -54,9 +71,7 @@ export function App({examples = Examples()}) {
         }
     }, []);
 
-    useEffect(() => {
-        document.documentElement.style.setProperty('--app-height', `${viewport.sizes.visualViewport.height}px`);
-    }, [viewport.sizes.visualViewport.height]);
+    useAppHeight();
 
     useEffect(() => {
         logger.debug("Word guessed", exerciseStatusManager.keyboard)
@@ -104,6 +119,34 @@ export function App({examples = Examples()}) {
         refocusKeyboardIfNecessary();
     };
 
+    if (view === 'overview') {
+        return (
+            <>
+                {addVersionInformation()}
+                <div className='app-container'>
+                    <div className='header allowClick'>
+                        <div className="header-bar">
+                            <h1 className="overview-title">Morsely</h1>
+                            <span className="header-bar-icons">
+                                <StreakIcon value={exerciseStatusManager.statistics.streak}/>
+                                <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
+                            </span>
+                        </div>
+                    </div>
+                    <LevelOverview
+                        examples={examples}
+                        isCompleted={isCompleted}
+                        onSelect={startLesson}
+                        initialScrollTop={overviewScroll.current}
+                        onScrollChange={(top) => {
+                            overviewScroll.current = top;
+                        }}
+                    />
+                </div>
+            </>
+        );
+    }
+
     return (
         <>
             {addVersionInformation()}
@@ -111,10 +154,6 @@ export function App({examples = Examples()}) {
                 {viewport.ViewPortStatsComponent()}
                 <div className='header allowClick'>
                     <div className="header-bar">
-                        <SessionMenu examples={examples}
-                                     onSelectSession={exerciseStatusManager.selectSession}
-                                     refocusOnClose={shouldAutoFocus}/>
-                        <SettingsMenu refocusOnClose={shouldAutoFocus}/>
                         <span className="header-bar-icons">
                             <StreakIcon value={exerciseStatusManager.statistics.streak}/>
                             <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
@@ -141,8 +180,10 @@ export function App({examples = Examples()}) {
                         text={exerciseStatus.example}
                         highlight={exerciseStatusManager.keyboard}
                         reveal={exerciseStatusManager.revealed}
+                        hintIndex={exerciseStatusManager.hintIndex}
                         wordSuccessFullyGuessed={exerciseStatusManager.wordSuccessfullyGuessed}
                     />
+                    <RevealButton onReveal={exerciseStatusManager.showHint}/>
                     <KeyboardCaptureInput
                         ref={keyboardCaptureRef}
                         value={exerciseStatusManager.keyboard}
@@ -156,10 +197,9 @@ export function App({examples = Examples()}) {
                 </div>
                 <Progression status={exerciseStatus}/>
                 <div className='footer'>
-                    <NavigationBar
-                        exerciseStatusManager={exerciseStatusManager}
-                        exerciseStatus={exerciseStatus}
-                        refocusAfterClick={shouldAutoFocus}
+                    <BottomBar
+                        onHome={() => setView('overview')}
+                        refocusOnClose={shouldAutoFocus}
                     />
                 </div>
             </div>

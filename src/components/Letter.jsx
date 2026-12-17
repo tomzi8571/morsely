@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import { getLogger } from '../logger';
 
-export function Letter({letter, alphabet, highlightKey, highlight, reveal = false}) {
+export function Letter({letter, alphabet, highlightKey, highlight, reveal = false, hint = false}) {
     const logger = getLogger('Letter');
 
     const [match, setMatch] = useState();
@@ -32,7 +32,9 @@ export function Letter({letter, alphabet, highlightKey, highlight, reveal = fals
             {String(letter).trim() === '' ? <span className="word-seperator"/> : ''}
             <span style={{color: highlightLetter ? 'lightgreen' : 'white'}}>
                 <span className='morse'>{match ? match.morse : ''}</span>
-                <span className='reveal'>{reveal || highlightLetter ? letter : ''}</span>
+                <span className={hint ? 'reveal hint' : 'reveal'}>
+                    {reveal || highlightLetter || hint ? (hint && String(letter).trim() === '' ? '␣' : letter) : ''}
+                </span>
             </span>
         </span>
     );
