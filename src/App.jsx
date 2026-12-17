@@ -8,6 +8,7 @@ import {Progression} from "./components/Progression.jsx";
 import PropTypes from "prop-types";
 import {ExerciseStatus} from "./components/ExcerciseStatus.jsx";
 import {Viewport} from "./components/Viewport.jsx";
+import {useAppHeight} from "./hooks/useAppHeight.js";
 import {SessionMenu} from "./components/SessionMenu.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
@@ -54,9 +55,7 @@ export function App({examples = Examples()}) {
         }
     }, []);
 
-    useEffect(() => {
-        document.documentElement.style.setProperty('--app-height', `${viewport.sizes.visualViewport.height}px`);
-    }, [viewport.sizes.visualViewport.height]);
+    useAppHeight();
 
     useEffect(() => {
         logger.debug("Word guessed", exerciseStatusManager.keyboard)

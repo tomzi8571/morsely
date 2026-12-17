@@ -89,7 +89,7 @@ body {
         --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.45);
         --morse: #e5e7eb;
         /** Fallback, this is set dynamically in App.jsx to ensure the footer is always at the bottom of the viewport.**/
-        --app-height: 100svh;
+        --app-height: 100dvh;
     }
 }
 
@@ -163,7 +163,7 @@ body {
     flex-direction: column;
     /*min-height: 100dvh;*/
     /** --app-height is set in App.jsx to ensure the footer is always at the bottom of the viewport.  */
-    height: var(--app-height, 100svh);
+    height: var(--app-height, 100dvh);
     background: var(--bg);
     color: var(--text);
     font-size: var(--fs-base);
