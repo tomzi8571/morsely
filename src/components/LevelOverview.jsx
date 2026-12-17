@@ -1,4 +1,4 @@
-import {useLayoutEffect, useRef} from 'react';
+import {useEffect, useLayoutEffect, useRef} from 'react';
 import PropTypes from 'prop-types';
 import {ExamplesPropType} from './Examples.jsx';
 import styles from './LevelOverview.module.css';
@@ -61,9 +61,20 @@ function trailPath(level, i, count) {
     return `M${x1} ${y1} C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}`;
 }
 
-export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop = null, onScrollChange}) {
+// Scroll so that the node is vertically centred in the container
+function scrollToNode(container, node, behavior = 'auto') {
+    const offset = node.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+    container.scrollTo({top: Math.max(0, offset - container.clientHeight / 2 + NODE / 2), behavior});
+}
+
+export function LevelOverview({
+                                  examples, isCompleted, onSelect, initialScrollTop = null, onScrollChange,
+                                  focus = null, scrollToken = 0,
+                              }) {
     const containerRef = useRef(null);
     const nextRef = useRef(null);
+    const nodeRefs = useRef(new Map());
+    const targetNode = () => (focus && nodeRefs.current.get(`${focus.s}-${focus.p}`)) || nextRef.current;
     const levels = Object.values(examples);
 
     // The first unfinished exercise across all levels is the "next" one
@@ -78,12 +89,19 @@ export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop
         if (!container) return;
         if (initialScrollTop !== null) {
             container.scrollTop = initialScrollTop;
-        } else if (nextRef.current) {
-            const top = nextRef.current.offsetTop - container.clientHeight / 2 + NODE / 2;
-            container.scrollTop = Math.max(0, top);
+        } else if (targetNode()) {
+            scrollToNode(container, targetNode());
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    // Home pressed while already on the overview: scroll back to the last lesson
+    const firstToken = useRef(scrollToken);
+    useEffect(() => {
+        if (scrollToken === firstToken.current) return;
+        if (containerRef.current && targetNode()) scrollToNode(containerRef.current, targetNode(), 'smooth');
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [scrollToken]);
 
     return (
         <main className={styles.overview} ref={containerRef} aria-label="Levels"
@@ -111,7 +129,11 @@ export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop
                                 <button
                                     key={p}
                                     type="button"
-                                    ref={isNext ? nextRef : null}
+                                    ref={(el) => {
+                                        if (el) nodeRefs.current.set(`${s}-${p}`, el);
+                                        else nodeRefs.current.delete(`${s}-${p}`);
+                                        if (isNext) nextRef.current = el;
+                                    }}
                                     className={`${styles.node} ${stateClass}`}
                                     style={{
                                         left: `${((centerX(s, p, level.progressions.length) - NODE / 2) / WIDTH) * 100}%`,
@@ -137,4 +159,6 @@ LevelOverview.propTypes = {
     onSelect: PropTypes.func.isRequired,
     initialScrollTop: PropTypes.number,
     onScrollChange: PropTypes.func,
+    focus: PropTypes.shape({s: PropTypes.number, p: PropTypes.number}),
+    scrollToken: PropTypes.number,
 };
