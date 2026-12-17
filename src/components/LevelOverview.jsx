@@ -35,10 +35,11 @@ function ExerciseIcon({label, done}) {
                     <stop offset="1" style={{stopColor: 'color-mix(in srgb, var(--accent) 80%, black)'}}/>
                 </radialGradient>
             </defs>
-            <circle cx="36" cy="40" r="30" style={{fill: 'color-mix(in srgb, var(--accent) 55%, black)'}}/>
-            <circle cx="36" cy="33" r="30" fill="url(#exercise-face)"/>
-            <ellipse cx="30" cy="14" rx="12" ry="5" fill="#fff" opacity="0.3"/>
-            <text x="36" y="39" textAnchor="middle" fontSize="18" fontWeight="700"
+            <ellipse cx="36" cy="42" rx="32" ry="20" style={{fill: 'color-mix(in srgb, var(--accent) 55%, black)'}}/>
+            <rect x="4" y="30" width="64" height="12" style={{fill: 'color-mix(in srgb, var(--accent) 55%, black)'}}/>
+            <ellipse cx="36" cy="30" rx="32" ry="20" fill="url(#exercise-face)"/>
+            <ellipse cx="29" cy="20" rx="13" ry="4" fill="#fff" opacity="0.3"/>
+            <text x="36" y="36" textAnchor="middle" fontSize="18" fontWeight="700"
                   fill="var(--accent-contrast)">{label}</text>
             {done && (
                 <g>

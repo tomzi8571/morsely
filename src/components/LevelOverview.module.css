@@ -106,7 +106,7 @@
 .next::before {
     content: '';
     position: absolute;
-    inset: -6px;
+    inset: 10px -6px 0;
     border-radius: 50%;
     border: 3px solid var(--accent);
     animation: pulse 1.6s ease-out infinite;

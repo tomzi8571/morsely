@@ -10,7 +10,7 @@ As a learner, I want the exercise icons on the overview to look more three-dimen
 - Every level uses the same repeating zig-zag, so the page looks mechanical.
 
 ### Solution
-- Icons get a gradient face, a darker lower rim (depth), a gloss highlight and a drop shadow; they press down on `:active`.
+- Icons are drawn as ellipses (viewed at roughly 60° from above) with a gradient face, a darker lower rim (depth), a gloss highlight and a drop shadow; they press down on `:active`.
 - Unfinished icons are faded with grayscale/brightness filters only, never with opacity, so they are fully opaque.
 - Each level has its own trail shape (bulge right, bulge left, S-curve either way, varying amplitude). Every shape starts and ends at horizontal offset 0, so the first and last icon of each level sit at the same horizontal position and consecutive levels line up. Vertical spacing stays constant.
 
