@@ -17,11 +17,11 @@
 }
 
 /* Let the menu panel align to the bar instead of the small menu button */
-.bar details {
+.bar > .slot > details {
     position: static;
 }
 
-.bar summary {
+.bar > .slot > details > summary {
     justify-content: center;
     padding: var(--space-2, 0.5rem) var(--space-5, 1.25rem);
 }

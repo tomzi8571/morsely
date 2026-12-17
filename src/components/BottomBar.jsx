@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import {SessionMenu} from './SessionMenu.jsx';
+import {SettingsMenu} from './SettingsMenu.jsx';
 import styles from './BottomBar.module.css';
 
 const HomeIcon = () => (
@@ -10,15 +10,12 @@ const HomeIcon = () => (
     </svg>
 );
 
-// Bottom navigation: home (level overview) and the session menu, spread evenly.
-export function BottomBar({examples, onHome, onSelectSession, refocusOnClose}) {
+// Bottom navigation: settings menu and home (level overview), spread evenly.
+export function BottomBar({onHome, refocusOnClose}) {
     return (
         <nav className={`${styles.bar} allowClick`} aria-label="Main navigation">
             <div className={styles.slot}>
-                <SessionMenu examples={examples}
-                             onSelectSession={onSelectSession}
-                             refocusOnClose={refocusOnClose}
-                             placement="up"/>
+                <SettingsMenu refocusOnClose={refocusOnClose} placement="up"/>
             </div>
             <div className={styles.slot}>
                 <button type="button" className={styles.homeButton} onClick={onHome}
@@ -31,8 +28,6 @@ export function BottomBar({examples, onHome, onSelectSession, refocusOnClose}) {
 }
 
 BottomBar.propTypes = {
-    examples: PropTypes.object.isRequired,
     onHome: PropTypes.func.isRequired,
-    onSelectSession: PropTypes.func.isRequired,
     refocusOnClose: PropTypes.bool,
 };

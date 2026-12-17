@@ -11,10 +11,8 @@ import {Viewport} from "./components/Viewport.jsx";
 import {useAppHeight} from "./hooks/useAppHeight.js";
 import {useLessonProgress} from "./hooks/useLessonProgress.js";
 import {LevelOverview} from "./components/LevelOverview.jsx";
-import {SessionMenu} from "./components/SessionMenu.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
-import {SettingsMenu} from "./components/SettingsMenu.jsx";
 import {StreakIcon} from "./components/StreakIcon.jsx";
 import {HighscoreIcon} from "./components/HighscoreIcon.jsx";
 import {BottomBar} from './components/BottomBar.jsx';
@@ -155,7 +153,6 @@ export function App({examples = Examples()}) {
                 {viewport.ViewPortStatsComponent()}
                 <div className='header allowClick'>
                     <div className="header-bar">
-                        <SettingsMenu refocusOnClose={shouldAutoFocus}/>
                         <span className="header-bar-icons">
                             <StreakIcon value={exerciseStatusManager.statistics.streak}/>
                             <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
@@ -198,9 +195,7 @@ export function App({examples = Examples()}) {
                 <Progression status={exerciseStatus}/>
                 <div className='footer'>
                     <BottomBar
-                        examples={examples}
                         onHome={() => setView('overview')}
-                        onSelectSession={exerciseStatusManager.selectSession}
                         refocusOnClose={shouldAutoFocus}
                     />
                 </div>
