@@ -527,3 +527,18 @@ button:focus-visible {
     outline: 3px solid var(--accent, #0ea5e9);
     outline-offset: 2px;
 }
+
+/* Level overview */
+.overview-title {
+    margin: 0;
+    font-size: var(--fs-xl);
+}
+
+.levels-button {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: inherit;
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-3);
+    cursor: pointer;
+}

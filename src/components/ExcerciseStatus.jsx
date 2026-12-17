@@ -161,6 +161,10 @@ export function ExerciseStatus(examples) {
         setStatus({session: session, progression: 0, exercise: 0});
     }
 
+    const selectLesson = (session, progression) => {
+        setStatus({session, progression, exercise: 0});
+    }
+
     return {
         nextSession,
         previousSession,
@@ -176,7 +180,8 @@ export function ExerciseStatus(examples) {
         introduced: currentProgression.introduced,
         description: sessions[status.session]?.description,
         subtitle: sessions[status.session]?.subtitle,
-        selectSession
+        selectSession,
+        selectLesson
     };
 }
 

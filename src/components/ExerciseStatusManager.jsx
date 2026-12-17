@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { getLogger } from '../logger';
 import {ExerciseStatus} from "./ExcerciseStatus.jsx";
 
-export function ExerciseStatusManager(exerciseStatus, viewport) {
+export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete} = {}) {
     const logger = getLogger('ExerciseStatusManager');
     // Set log level for this component (can be 'trace', 'debug', 'info', 'warn', 'error')
 
@@ -117,7 +117,11 @@ export function ExerciseStatusManager(exerciseStatus, viewport) {
                     setWordSuccessfullyGuessed(true);
                     setTimeout(() => {
                         setWordSuccessfullyGuessed(false);
-                        nextExercise();
+                        if (onLessonComplete && exerciseStatus.exercise.isLast) {
+                            onLessonComplete();
+                        } else {
+                            nextExercise();
+                        }
                     }, 1000);
                 }
             } else {
@@ -127,7 +131,7 @@ export function ExerciseStatusManager(exerciseStatus, viewport) {
                 }));
             }
         },
-        [exerciseStatus.example, nextExercise]
+        [exerciseStatus.example, exerciseStatus.exercise.isLast, nextExercise, onLessonComplete]
     );
 
     return {

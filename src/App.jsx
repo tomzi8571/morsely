@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import './App.css'
 
 import {Sentence} from "./components/Sentence.jsx";
@@ -9,6 +9,8 @@ import PropTypes from "prop-types";
 import {ExerciseStatus} from "./components/ExcerciseStatus.jsx";
 import {Viewport} from "./components/Viewport.jsx";
 import {useAppHeight} from "./hooks/useAppHeight.js";
+import {useLessonProgress} from "./hooks/useLessonProgress.js";
+import {LevelOverview} from "./components/LevelOverview.jsx";
 import {SessionMenu} from "./components/SessionMenu.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
@@ -43,7 +45,22 @@ export function App({examples = Examples()}) {
     const keyboardCaptureRef = useRef(null);
     const shouldAutoFocus = shouldAutoFocusInput();
 
-    const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport);
+    const [view, setView] = useState('overview');
+    const overviewScroll = useRef(null);
+    const {isCompleted, markCompleted} = useLessonProgress();
+
+    const handleLessonComplete = () => {
+        markCompleted(exerciseStatus.status.session, exerciseStatus.status.progression);
+        setView('overview');
+    };
+
+    const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete: handleLessonComplete});
+
+    const startLesson = (session, progression) => {
+        exerciseStatus.selectLesson(session, progression);
+        exerciseStatusManager.setKeyboard('');
+        setView('play');
+    };
 
     useEffect(() => {
         exerciseStatusManager.setKeyboard('');
@@ -103,6 +120,34 @@ export function App({examples = Examples()}) {
         refocusKeyboardIfNecessary();
     };
 
+    if (view === 'overview') {
+        return (
+            <>
+                {addVersionInformation()}
+                <div className='app-container'>
+                    <div className='header allowClick'>
+                        <div className="header-bar">
+                            <h1 className="overview-title">Morsely</h1>
+                            <span className="header-bar-icons">
+                                <StreakIcon value={exerciseStatusManager.statistics.streak}/>
+                                <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
+                            </span>
+                        </div>
+                    </div>
+                    <LevelOverview
+                        examples={examples}
+                        isCompleted={isCompleted}
+                        onSelect={startLesson}
+                        initialScrollTop={overviewScroll.current}
+                        onScrollChange={(top) => {
+                            overviewScroll.current = top;
+                        }}
+                    />
+                </div>
+            </>
+        );
+    }
+
     return (
         <>
             {addVersionInformation()}
@@ -114,6 +159,9 @@ export function App({examples = Examples()}) {
                                      onSelectSession={exerciseStatusManager.selectSession}
                                      refocusOnClose={shouldAutoFocus}/>
                         <SettingsMenu refocusOnClose={shouldAutoFocus}/>
+                        <button type="button" className="levels-button" onClick={() => setView('overview')}>
+                            Levels
+                        </button>
                         <span className="header-bar-icons">
                             <StreakIcon value={exerciseStatusManager.statistics.streak}/>
                             <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
