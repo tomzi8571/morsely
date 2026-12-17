@@ -10,18 +10,18 @@ const HomeIcon = () => (
     </svg>
 );
 
-// Bottom navigation: settings menu and home (level overview), spread evenly.
+// Bottom navigation: home (level overview) and settings menu, spread evenly.
 export function BottomBar({onHome, refocusOnClose}) {
     return (
         <nav className={`${styles.bar} allowClick`} aria-label="Main navigation">
-            <div className={styles.slot}>
-                <SettingsMenu refocusOnClose={refocusOnClose} placement="up"/>
-            </div>
             <div className={styles.slot}>
                 <button type="button" className={styles.homeButton} onClick={onHome}
                         aria-label="Home (level overview)" title="Home (level overview)">
                     <HomeIcon/>
                 </button>
+            </div>
+            <div className={styles.slot}>
+                <SettingsMenu refocusOnClose={refocusOnClose} placement="up"/>
             </div>
         </nav>
     );

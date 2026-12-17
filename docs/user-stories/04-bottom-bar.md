@@ -10,7 +10,7 @@ The play view's footer has six prev/next buttons (session / progression / exerci
 
 ### Solution
 - Remove `NavigationBar` (component + CSS).
-- New `BottomBar` component in the footer with two items sharing the width equally (`flex: 1 1 0`): the **Settings** menu and a **Home** button (returns to the level overview).
+- New `BottomBar` component in the footer with two items sharing the width equally (`flex: 1 1 0`): a **Home** button (left) and the **Settings** menu (right) (returns to the level overview).
 - Remove the hamburger (session) menu entirely (`SessionMenu`), and move the settings menu and the Levels/Home button out of the header.
 - `HeaderMenu` / `SettingsMenu` / `ThemeMenu` get a `placement` prop (`down` | `up`) so the panels open upward from the bottom bar.
 - Keyboard shortcuts (Alt+Left/Right, Enter) are unchanged.

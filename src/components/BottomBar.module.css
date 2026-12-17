@@ -41,3 +41,9 @@
 .homeButton:hover {
     color: var(--accent, #0ea5e9);
 }
+
+/* Settings sits on the right, so its panel aligns to the right edge */
+.bar > .slot > details > nav {
+    left: auto;
+    right: 0;
+}
