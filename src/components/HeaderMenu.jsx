@@ -15,6 +15,7 @@ export function HeaderMenu({
                                summaryIcon,          // Custom icon node provided by parent
                                summaryAriaLabel,     // Optional accessible label override
                                show = "icon_label", // Show icon and/or label "icon", "label, "icon_label"
+                               placement = "down", // Open the panel "down" (below) or "up" (above, e.g. bottom bar)
                            }) {
     const [open, setOpen] = useState(!!defaultOpen);
     const detailsRef = useRef(null);
@@ -116,7 +117,7 @@ export function HeaderMenu({
             </summary>
             <nav
                 id={panelId}
-                className={styles.menuPanel} // Add allowClick class
+                className={`${styles.menuPanel} ${placement === 'up' ? styles.menuPanelUp : ''}`}
                 onClick={onPanelClick}
                 {...panelProps}
             >
@@ -139,4 +140,5 @@ HeaderMenu.propTypes = {
     summaryIcon: PropTypes.node,
     summaryAriaLabel: PropTypes.string,
     show: PropTypes.oneOf(['icon', 'label', 'icon_label']),
+    placement: PropTypes.oneOf(['down', 'up']),
 };

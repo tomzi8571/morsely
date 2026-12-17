@@ -1,7 +1,7 @@
 import {HeaderMenu} from "./HeaderMenu.jsx";
 import PropTypes from 'prop-types';
 
-export function SessionMenu({examples, onSelectSession, show = "icon", refocusOnClose = false}) {
+export function SessionMenu({examples, onSelectSession, show = "icon", refocusOnClose = false, placement = "down"}) {
     function getOnClick(idx) {
         return () => onSelectSession(idx);
     }
@@ -18,6 +18,7 @@ export function SessionMenu({examples, onSelectSession, show = "icon", refocusOn
         summaryIcon={<MenuIcon/>}
         refocusOnClose={refocusOnClose}
         show={show}
+        placement={placement}
     >
         {Object.entries(examples).map((session, idx) => (
             <button
@@ -35,4 +36,6 @@ SessionMenu.propTypes = {
     examples: PropTypes.object.isRequired,
     onSelectSession: PropTypes.func.isRequired,
     show: PropTypes.oneOf(['icon', 'label', 'icon_label']),
+    refocusOnClose: PropTypes.bool,
+    placement: PropTypes.oneOf(['down', 'up']),
 };

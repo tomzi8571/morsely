@@ -17,7 +17,7 @@ import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
 import {SettingsMenu} from "./components/SettingsMenu.jsx";
 import {StreakIcon} from "./components/StreakIcon.jsx";
 import {HighscoreIcon} from "./components/HighscoreIcon.jsx";
-import {NavigationBar} from './components/NavigationBar.jsx';
+import {BottomBar} from './components/BottomBar.jsx';
 import {useServiceWorkerUpdater} from './components/useServiceWorkerUpdater.jsx';
 import {getLogger} from './logger';
 import MorseKeyIcon from './components/MorseKeySVG.jsx';
@@ -155,13 +155,7 @@ export function App({examples = Examples()}) {
                 {viewport.ViewPortStatsComponent()}
                 <div className='header allowClick'>
                     <div className="header-bar">
-                        <SessionMenu examples={examples}
-                                     onSelectSession={exerciseStatusManager.selectSession}
-                                     refocusOnClose={shouldAutoFocus}/>
                         <SettingsMenu refocusOnClose={shouldAutoFocus}/>
-                        <button type="button" className="levels-button" onClick={() => setView('overview')}>
-                            Levels
-                        </button>
                         <span className="header-bar-icons">
                             <StreakIcon value={exerciseStatusManager.statistics.streak}/>
                             <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
@@ -203,10 +197,11 @@ export function App({examples = Examples()}) {
                 </div>
                 <Progression status={exerciseStatus}/>
                 <div className='footer'>
-                    <NavigationBar
-                        exerciseStatusManager={exerciseStatusManager}
-                        exerciseStatus={exerciseStatus}
-                        refocusAfterClick={shouldAutoFocus}
+                    <BottomBar
+                        examples={examples}
+                        onHome={() => setView('overview')}
+                        onSelectSession={exerciseStatusManager.selectSession}
+                        refocusOnClose={shouldAutoFocus}
                     />
                 </div>
             </div>
