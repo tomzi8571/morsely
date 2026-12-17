@@ -22,8 +22,10 @@
 
 .levelTitle {
     margin: 0;
-    font-size: var(--fs-sm);
-    font-weight: 500;
+    font-size: var(--fs-base);
+    font-weight: 400;
+    font-family: "Arial Narrow", "Roboto Condensed", sans-serif-condensed, "Avenir Next Condensed", "Liberation Sans Narrow", "Nimbus Sans Narrow", system-ui, sans-serif;
+    font-stretch: condensed;
     line-height: 1.25;
 }
 
