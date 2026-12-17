@@ -15,6 +15,7 @@ import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
 import {StreakIcon} from "./components/StreakIcon.jsx";
 import {HighscoreIcon} from "./components/HighscoreIcon.jsx";
+import {RevealButton} from "./components/RevealButton.jsx";
 import {BottomBar} from './components/BottomBar.jsx';
 import {useServiceWorkerUpdater} from './components/useServiceWorkerUpdater.jsx';
 import {getLogger} from './logger';
@@ -179,8 +180,10 @@ export function App({examples = Examples()}) {
                         text={exerciseStatus.example}
                         highlight={exerciseStatusManager.keyboard}
                         reveal={exerciseStatusManager.revealed}
+                        hintIndex={exerciseStatusManager.hintIndex}
                         wordSuccessFullyGuessed={exerciseStatusManager.wordSuccessfullyGuessed}
                     />
+                    <RevealButton onReveal={exerciseStatusManager.showHint}/>
                     <KeyboardCaptureInput
                         ref={keyboardCaptureRef}
                         value={exerciseStatusManager.keyboard}

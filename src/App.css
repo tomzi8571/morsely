@@ -533,3 +533,13 @@ button:focus-visible {
     margin: 0;
     font-size: var(--fs-xl);
 }
+
+/* Anchor for the floating reveal button */
+.main-container {
+    position: relative;
+}
+
+.letter .reveal.hint {
+    color: var(--accent);
+    font-weight: 700;
+}

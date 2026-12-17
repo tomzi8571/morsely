@@ -1,7 +1,7 @@
 import {Letter} from "./Letter.jsx";
 import {Alphabet} from "./Alphabet.jsx";
 
-export function Sentence({text, highlight, reveal = false, wordSuccessFullyGuessed = false}) {
+export function Sentence({text, highlight, reveal = false, hintIndex = null, wordSuccessFullyGuessed = false}) {
 
     let highlightKey = '';
 
@@ -35,6 +35,7 @@ export function Sentence({text, highlight, reveal = false, wordSuccessFullyGuess
                             highlight={highlight}
                             highlightKey={highlightKey}
                             reveal={reveal}
+                            hint={hintIndex === idx}
                         />)
                 })}
             </div>
