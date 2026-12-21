@@ -52,3 +52,92 @@
 - **Strategy:** Source or generate more audio samples for practice and variety.
 - [ ] Planned
 
+## [Learning Method] (more)
+
+### Listen mode
+
+- **Strategy:** Play the sound of a letter or word and let the user type it. Web Audio tone with adjustable speed (WPM),
+  pitch and Farnsworth spacing. This trains copying by ear and is the base for the Koch accuracy tracking above.
+- [ ] Planned
+
+### Send mode
+
+- **Strategy:** Let the user key dots and dashes with the existing `MorseKeyIcon` and decode the timing.
+- [ ] Planned
+
+### Spaced repetition
+
+- **Strategy:** Track accuracy per letter and show weak letters more often. Add review exercises with earlier letters at
+  the end of each unit.
+- [ ] Planned
+
+### Real words, Q-codes and callsigns
+
+- **Strategy:** Add exercises with ham-radio words, Q-codes and callsigns.
+- [ ] Planned
+
+## [Motivation]
+
+### Daily goal and reminder
+
+- **Strategy:** Daily lesson target with a push notification (the app is a PWA).
+- [ ] Planned
+
+### Achievements and XP
+
+- **Strategy:** Badges for streaks, speed and finished units; optional XP.
+- [ ] Planned
+
+### Stats page
+
+- **Strategy:** Accuracy per letter, a heatmap of weak letters and progress over time.
+- [ ] Planned
+
+### Hearts / lives (optional)
+
+- **Strategy:** Optional Duolingo-style lives mechanic.
+- [ ] Planned
+
+## [Usability]
+
+### Speed and tone settings
+
+- **Strategy:** Settings for WPM, tone frequency and spacing.
+- [ ] Planned
+
+### Haptic and flash output
+
+- **Strategy:** Vibrate or flash the screen as Morse, for accessibility.
+- [ ] Planned
+
+### Morse reference chart
+
+- **Strategy:** Chart that can be opened at any time, plus a cheat sheet for the current unit.
+- [ ] Planned
+
+### Camera flashlight / microphone input
+
+- **Strategy:** Decode Morse from real light or sound signals.
+- [ ] Planned
+
+## [Platform]
+
+### Accounts and cloud sync
+
+- **Strategy:** Sync progress across devices (today everything is in `localStorage`).
+- [ ] Planned
+
+### Export / import of progress
+
+- **Strategy:** Cheap alternative to accounts: save and restore progress as a file.
+- [ ] Planned
+
+### Languages
+
+- **Strategy:** Translated UI and further alphabets (e.g. Cyrillic, Japanese kana).
+- [ ] Planned
+
+### Automated tests and Lighthouse checks
+
+- **Strategy:** Add unit/component tests and a Lighthouse check in CI; the repo has no tests today.
+- [ ] Planned
