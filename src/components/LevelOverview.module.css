@@ -46,13 +46,14 @@
     font-family: "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
     line-height: 1.25;
     color: inherit;
+    opacity: 0.85;
 }
 
 .levelSubject {
     margin: var(--space-1) 0 0;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-lg);
+    font-weight: 700;
     color: inherit;
-    opacity: 0.9;
 }
 
 .trail {
