@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import {usePullToRefresh} from '../hooks/usePullToRefresh.js';
 import styles from './PullToRefresh.module.css';
 
+const INDICATOR_HIDDEN = -60; // px offset when fully above the container
+const INDICATOR_SHOWN = 16;
 const reloadApp = () => window.location.reload();
 
 // Container that shows the pull-down indicator and reloads the app when pulled far enough.
@@ -13,12 +15,16 @@ export const PullToRefresh = forwardRef(function PullToRefresh(
     useImperativeHandle(ref, () => containerRef.current);
     const refresh = usePullToRefresh(containerRef, onRefresh);
 
-    const indicator = refresh.visible && (
+    // The indicator slides in from above the container as the pull progresses
+    const indicator = refresh.progress > 0 && (
         <div className={styles.pullIndicator} role="status"
-             style={{transform: `translate(-50%, ${refresh.refreshing ? 40 : refresh.pull - 40}px)`}}>
+             style={{
+                 transform: `translate(-50%, ${INDICATOR_HIDDEN + refresh.progress * (INDICATOR_SHOWN - INDICATOR_HIDDEN)}px)`,
+                 opacity: refresh.progress,
+             }}>
             <svg viewBox="0 0 24 24" aria-hidden="true"
                  className={`${styles.pullIcon} ${refresh.refreshing ? styles.spinning : ''}`}
-                 style={refresh.refreshing ? undefined : {transform: `rotate(${refresh.pull * 3}deg)`}}>
+                 style={refresh.refreshing ? undefined : {transform: `rotate(${refresh.progress * 270}deg)`}}>
                 <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>
             </svg>
             <span className={styles.pullLabel}>
