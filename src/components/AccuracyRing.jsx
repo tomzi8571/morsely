@@ -7,7 +7,10 @@ const RADIUS = 52;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const STAR_COUNT = STAR_THRESHOLDS.length;
 
-const PARTICLES = 8;
+const PARTICLES = 16;
+// Burst radii (px) so the particles stay inside the ring
+const BURST_RX = 60;
+const BURST_RY = 38;
 const STAR_POP_MS = 500;
 const STAR_STAGGER_MS = 250;
 
@@ -62,21 +65,27 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
                                     <path d={STAR_PATH}/>
                                 </svg>
                             )}
-                            {i < earned && Array.from({length: PARTICLES}, (_, k) => {
-                                const angle = (k / PARTICLES) * 2 * Math.PI + i;
+                        </span>
+                    ))}
+                    {earned > 0 && (
+                        <div className={styles.burst} aria-hidden="true">
+                            {Array.from({length: PARTICLES}, (_, k) => {
+                                const angle = (k / PARTICLES) * 2 * Math.PI;
+                                const reach = k % 2 === 0 ? 1 : 0.7;
                                 return (
-                                    <svg key={k} viewBox="0 0 24 24" className={styles.particle} aria-hidden="true"
+                                    <svg key={k} viewBox="0 0 24 24" className={styles.particle}
                                          style={{
-                                             '--dx': `${Math.round(Math.cos(angle) * 28)}px`,
-                                             '--dy': `${Math.round(Math.sin(angle) * 28)}px`,
+                                             '--dx': `${Math.round(Math.cos(angle) * BURST_RX * reach)}px`,
+                                             '--dy': `${Math.round(Math.sin(angle) * BURST_RY * reach)}px`,
+                                             '--scale': 0.8 + reach * 1.2, // farther particles grow bigger
                                              animationDelay: `${burstDelay}ms`,
                                          }}>
                                         <path d={STAR_PATH}/>
                                     </svg>
                                 );
                             })}
-                        </span>
-                    ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
