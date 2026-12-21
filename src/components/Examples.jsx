@@ -10,7 +10,7 @@ export const SessionPropType = PropTypes.shape({
     description: PropTypes.string.isRequired,
     subtitle: PropTypes.string,
     color: PropTypes.string, // unit accent colour for the home screen
-    outline: PropTypes.string, // optional letter outline for light colours
+    letterColor: PropTypes.string, // optional text colour on the unit colour (default white)
     progressions: PropTypes.arrayOf(ProgressionPropType.isRequired).isRequired
 });
 
@@ -350,7 +350,7 @@ export function Examples() {
             "description": "M/G/O-family (-- prefix)",
             "subtitle": "G, Z, Q (O review)",
             "color": "#ffdd00",
-            "outline": "#b38f00", // faint edge so white letters stay readable on a light colour
+            "letterColor": "#ea580c", // letters/header text on this unit (default white)
             "progressions": [
                 {
                     "introduced": "G",

@@ -23,9 +23,7 @@
     border-radius: var(--radius-md);
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: #fff;
-    /* faint edge keeps white text readable on light colours (yellow) */
-    text-shadow: 0 0 1px var(--label-outline, transparent), 0 0 1px var(--label-outline, transparent);
+    color: var(--accent-contrast);
 }
 
 .levelHeader::before {
@@ -45,14 +43,6 @@
     font-family: "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
     line-height: 1.25;
     color: inherit;
-}
-
-.nodeLabel {
-    stroke: var(--label-outline, none);
-    stroke-width: 1.6;
-    stroke-opacity: 0.55;
-    paint-order: stroke;
-    stroke-linejoin: round;
 }
 
 .levelSubject {
@@ -131,7 +121,6 @@
 .pending {
     --accent: #d9dce1; /* same neutral gray for every unit */
     --accent-contrast: #fff;
-    --label-outline: none;
 }
 
 .pending .nodeIcon {

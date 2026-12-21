@@ -43,7 +43,7 @@ function ExerciseIcon({label, done, stars = 0, level, index}) {
             <ellipse cx="36" cy="32" rx="32" ry="20" fill={`url(#${faceId})`}/>
             <ellipse cx="29" cy="22" rx="13" ry="4" fill="#fff" opacity="0.3"/>
             <text x="36" y={stars > 0 ? 33 : 38} textAnchor="middle" fontSize="18" fontWeight="700"
-                  fill="var(--accent-contrast)" className={styles.nodeLabel}>{label}</text>
+                  fill="var(--accent-contrast)">{label}</text>
             {stars > 0 && (
                 <g>
                     {Array.from({length: stars}, (_, i) => (
@@ -121,7 +121,7 @@ export function LevelOverview({
                        onScroll={(e) => onScrollChange?.(e.currentTarget.scrollTop)}>
             {levels.map((level, s) => (
                 <section className={styles.level} key={s} aria-labelledby={`level-${s}`}
-                         style={{...(level.color && {'--accent': level.color}), '--accent-contrast': '#fff', '--label-outline': level.outline ?? 'none'}}>
+                         style={{...(level.color && {'--accent': level.color}), '--accent-contrast': level.letterColor ?? '#fff'}}>
                     <header className={styles.levelHeader}>
                         <h2 className={styles.levelTitle} id={`level-${s}`}>Unit {s + 1} - {level.description}</h2>
                         {level.subtitle && <p className={styles.levelSubject}>{level.subtitle}</p>}
