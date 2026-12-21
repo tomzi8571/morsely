@@ -46,7 +46,7 @@ function ExerciseIcon({label, done, stars = 0}) {
                 <g>
                     {Array.from({length: stars}, (_, i) => (
                         <path key={i} d={STAR_PATH} className={styles.nodeStar}
-                              transform={`translate(${36 - stars * 7 + i * 14} 54) scale(0.58)`}/>
+                              transform={`translate(${36 - stars * 9 + i * 18} 52) scale(0.75)`}/>
                     ))}
                 </g>
             )}

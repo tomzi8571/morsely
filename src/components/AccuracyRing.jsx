@@ -46,11 +46,17 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
                 <span className={styles.value}>{Math.round(value)}%</span>
                 <div className={styles.stars} aria-hidden="true">
                     {Array.from({length: STAR_COUNT}, (_, i) => (
-                        <svg key={i} viewBox="0 0 24 24"
-                             className={i < earned ? styles.starEarned : styles.star}
-                             style={{animationDelay: `${delay + duration + i * 250}ms`}}>
-                            <path d={STAR_PATH}/>
-                        </svg>
+                        <span key={i} className={styles.starSlot}>
+                            <svg viewBox="0 0 24 24" className={styles.star}>
+                                <path d={STAR_PATH}/>
+                            </svg>
+                            {i < earned && (
+                                <svg viewBox="0 0 24 24" className={styles.starEarned}
+                                     style={{animationDelay: `${delay + duration + i * 250}ms`}}>
+                                    <path d={STAR_PATH}/>
+                                </svg>
+                            )}
+                        </span>
                     ))}
                 </div>
             </div>

@@ -17,7 +17,7 @@
 }
 
 .track {
-    stroke: var(--bg-elev);
+    stroke: var(--border);
 }
 
 .bar {
@@ -37,17 +37,26 @@
 
 .stars {
     display: flex;
-    gap: 2px;
+    gap: 0;
+}
+
+.starSlot {
+    position: relative;
+    display: block;
+    width: 28px;
+    height: 28px;
 }
 
 .star,
 .starEarned {
-    width: 20px;
-    height: 20px;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
 }
 
 .star {
-    fill: var(--bg-elev);
+    fill: none;
     stroke: var(--muted);
     stroke-width: 1.5;
     stroke-linejoin: round;
