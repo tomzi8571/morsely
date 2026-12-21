@@ -7,6 +7,10 @@ const RADIUS = 52;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const STAR_COUNT = STAR_THRESHOLDS.length;
 
+const PARTICLES = 8;
+const STAR_POP_MS = 500;
+const STAR_STAGGER_MS = 250;
+
 // Circle that fills from 0 to `percent` (and counts the number up) after `delay` ms
 export function AccuracyRing({percent, delay = 0, duration = 1400}) {
     const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -33,6 +37,8 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
     }, [percent, delay, duration, reduceMotion]);
 
     const earned = starsFor(percent);
+    // Tiny stars burst out once the last earned star has popped in
+    const burstDelay = delay + duration + (earned - 1) * STAR_STAGGER_MS + STAR_POP_MS;
 
     return (
         <div className={styles.ring} role="img" aria-label={`Accuracy ${percent} percent`}>
@@ -52,10 +58,23 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
                             </svg>
                             {i < earned && (
                                 <svg viewBox="0 0 24 24" className={styles.starEarned}
-                                     style={{animationDelay: `${delay + duration + i * 250}ms`}}>
+                                     style={{animationDelay: `${delay + duration + i * STAR_STAGGER_MS}ms`}}>
                                     <path d={STAR_PATH}/>
                                 </svg>
                             )}
+                            {i < earned && Array.from({length: PARTICLES}, (_, k) => {
+                                const angle = (k / PARTICLES) * 2 * Math.PI + i;
+                                return (
+                                    <svg key={k} viewBox="0 0 24 24" className={styles.particle} aria-hidden="true"
+                                         style={{
+                                             '--dx': `${Math.round(Math.cos(angle) * 28)}px`,
+                                             '--dy': `${Math.round(Math.sin(angle) * 28)}px`,
+                                             animationDelay: `${burstDelay}ms`,
+                                         }}>
+                                        <path d={STAR_PATH}/>
+                                    </svg>
+                                );
+                            })}
                         </span>
                     ))}
                 </div>

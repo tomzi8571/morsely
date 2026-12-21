@@ -77,7 +77,26 @@
     to { transform: scale(1) rotate(0); opacity: 1; }
 }
 
+.particle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    fill: #f5b301;
+    opacity: 0;
+    pointer-events: none;
+    animation: particleBurst 0.7s ease-out both;
+}
+
+@keyframes particleBurst {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(180deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .particle { display: none; }
     .starEarned { animation: none; }
 }
 
