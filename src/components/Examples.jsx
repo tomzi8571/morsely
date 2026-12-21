@@ -1,7 +1,10 @@
 import PropTypes from "prop-types";
+import {LESSON_ICONS} from "../utils/lessonIcons.jsx";
 
 export const ProgressionPropType = PropTypes.shape({
     introduced: PropTypes.string.isRequired,
+    icon: PropTypes.oneOf(Object.keys(LESSON_ICONS)), // symbol instead of the letter on the lesson icon
+    type: PropTypes.oneOf(['learn', 'drill']), // 'learn' (default) introduces letters, 'drill' repeats known ones
     words: PropTypes.arrayOf(PropTypes.string.isRequired).isRequired,
     sentences: PropTypes.arrayOf(PropTypes.string.isRequired)
 });
@@ -79,6 +82,12 @@ export function Examples() {
                     ]
                 },
                 {
+                    "type": "drill",
+                    "icon": "dumbbell", // ready to use: repeat, target, bolt, dumbbell, morse, flame, star, play, jackhammer, biceps
+                    "introduced": "Drill",
+                    "words": ["TIME", "MEET", "ITEM", "TIME", "MITE", "EMIT", "MEET", "ITEM"]
+                },
+                {
                     "introduced": "A",
                     "words": ["A", "AM", "MA", "ATE", "EAT", "TEA", "MEAT", "MATE", "TAME", "TEAM", "META"],
                     "sentences": [
@@ -113,6 +122,12 @@ export function Examples() {
                         "Man ate at ten.",
                         "Neat man ate meat."
                     ]
+                },
+                {
+                    "type": "drill",
+                    "icon": "dumbbell",
+                    "introduced": "Drill",
+                    "words": ["TEA", "MEAT", "MINT", "TEAM", "ANT", "MAN", "NAME", "ANIME", "TEA", "MEAT", "TEAM", "NAME"]
                 }
             ]
         },

@@ -255,8 +255,10 @@ function AppContent({examples, profiles, theme}) {
                     </div>
                 </div>
                 <div className='main-container' onClick={handleMainContainerClick}>
-                    <h2 className="progression">Lets practise letter
-                        <span className="practiceLetter">{exerciseStatus.introduced}</span></h2>
+                    <h2 className="progression">
+                        {exerciseStatus.lessonType === 'drill' ? 'Word drill - read and type' : <>Lets practise letter
+                            <span className="practiceLetter">{exerciseStatus.introduced}</span></>}
+                    </h2>
                     <Sentence
                         text={exerciseStatus.example}
                         highlight={exerciseStatusManager.keyboard}

@@ -179,6 +179,7 @@ export function ExerciseStatus(examples) {
         exercise: exerciseStatus(),
         example: currentWords[status.exercise],
         introduced: currentProgression.introduced,
+        lessonType: currentProgression.type ?? 'learn',
         description: sessions[status.session]?.description,
         subtitle: sessions[status.session]?.subtitle,
         selectSession,
