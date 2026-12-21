@@ -8,9 +8,9 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const STAR_COUNT = STAR_THRESHOLDS.length;
 
 const PARTICLES = 16;
-// Burst end radii (px)
-const BURST_RX = 68;
-const BURST_RY = 50;
+// Burst end radius: the explosion spans about 70% of the screen width (capped on wide screens)
+const BURST_RADIUS = 'min(35vw, 260px)';
+const BURST_ASPECT = 0.8;
 // ...starting just outside the row of three stars
 const START_RX = 46;
 const START_RY = 20;
@@ -80,8 +80,8 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
                                          style={{
                                              '--sx': `${Math.round(Math.cos(angle) * START_RX)}px`,
                                              '--sy': `${Math.round(Math.sin(angle) * START_RY)}px`,
-                                             '--dx': `${Math.round(Math.cos(angle) * BURST_RX * reach)}px`,
-                                             '--dy': `${Math.round(Math.sin(angle) * BURST_RY * reach)}px`,
+                                             '--dx': `calc(${(Math.cos(angle) * reach).toFixed(3)} * ${BURST_RADIUS})`,
+                                             '--dy': `calc(${(Math.sin(angle) * reach * BURST_ASPECT).toFixed(3)} * ${BURST_RADIUS})`,
                                              '--scale': 1 + reach * 1.6, // farther particles grow bigger
                                              animationDelay: `${burstDelay}ms`,
                                          }}>

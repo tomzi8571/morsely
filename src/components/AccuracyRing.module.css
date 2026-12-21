@@ -97,7 +97,7 @@
     fill: #f5b301;
     opacity: 0;
     pointer-events: none;
-    animation: particleBurst 0.9s ease-out both;
+    animation: particleBurst 0.9s cubic-bezier(0.1, 0.8, 0.25, 1) both;
 }
 
 @keyframes particleBurst {
