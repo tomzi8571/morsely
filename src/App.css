@@ -9,6 +9,7 @@
 
 html, body {
     width: 100%;
+    overscroll-behavior-y: contain; /* the app's own pull-to-refresh replaces the browser's */
     margin: 0;
     padding: 0;
 }

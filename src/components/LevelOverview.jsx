@@ -1,7 +1,7 @@
 import {useEffect, useLayoutEffect, useRef} from 'react';
 import PropTypes from 'prop-types';
 import {ExamplesPropType} from './Examples.jsx';
-import {usePullToRefresh} from '../hooks/usePullToRefresh.js';
+import {PullToRefresh} from './PullToRefresh.jsx';
 import {STAR_PATH} from '../utils/stars.js';
 import styles from './LevelOverview.module.css';
 
@@ -86,7 +86,6 @@ export function LevelOverview({
     const nodeRefs = useRef(new Map());
     const targetNode = () => (focus && nodeRefs.current.get(`${focus.s}-${focus.p}`)) || nextRef.current;
     const levels = Object.values(examples);
-    const refresh = usePullToRefresh(containerRef, () => window.location.reload());
 
     // The first unfinished exercise across all levels is the "next" one
     let next = null;
@@ -115,20 +114,8 @@ export function LevelOverview({
     }, [scrollToken]);
 
     return (
-        <main className={styles.overview} ref={containerRef} aria-label="Levels"
-              onScroll={(e) => onScrollChange?.(e.currentTarget.scrollTop)}
-              {...refresh.handlers}>
-            {(refresh.pull > 0 || refresh.refreshing) && (
-                <div className={styles.pullIndicator} role="status"
-                     style={{transform: `translate(-50%, ${refresh.refreshing ? 40 : refresh.pull - 40}px)`}}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"
-                         className={`${styles.pullIcon} ${refresh.refreshing ? styles.spinning : ''}`}
-                         style={refresh.refreshing ? undefined : {transform: `rotate(${refresh.pull * 3}deg)`}}>
-                        <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>
-                    </svg>
-                    <span className={styles.pullLabel}>{refresh.refreshing ? 'Reloading…' : refresh.ready ? 'Release to reload' : 'Pull to reload'}</span>
-                </div>
-            )}
+        <PullToRefresh as="main" className={styles.overview} ref={containerRef} aria-label="Levels"
+                       onScroll={(e) => onScrollChange?.(e.currentTarget.scrollTop)}>
             {levels.map((level, s) => (
                 <section className={styles.level} key={s} aria-labelledby={`level-${s}`}>
                     <header className={styles.levelHeader}>
@@ -172,7 +159,7 @@ export function LevelOverview({
                     </div>
                 </section>
             ))}
-        </main>
+        </PullToRefresh>
     );
 }
 
