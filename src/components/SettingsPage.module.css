@@ -11,12 +11,13 @@
 .title {
     margin: 0;
     text-align: center;
-    font-size: var(--fs-xl);
+    font-size: var(--fs-3xl);
 }
 
 .subtitle {
     margin: var(--space-1) 0 var(--space-5);
     text-align: center;
+    font-size: var(--fs-lg);
     font-weight: 400;
     color: var(--muted);
 }
