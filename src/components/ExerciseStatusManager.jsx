@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 import PropTypes from "prop-types";
 import { getLogger } from '../logger';
+import {useStatistics} from "../statistics/useStatistics.js";
 import {ExerciseStatus} from "./ExcerciseStatus.jsx";
 
 const HINT_DURATION_MS = 1000;
@@ -14,26 +15,7 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
     const hintTimer = useRef(null);
     const [keyboard, setKeyboard] = useState("");
     const [wordSuccessfullyGuessed, setWordSuccessfullyGuessed] = useState(false);
-    const [statistics, setStatistics] = useState({streak: 0, high: 0});
-
-    useEffect(() => {
-        let initialStats = null
-        try {
-            initialStats = JSON.parse(localStorage.getItem('exerciseStatistics'))
-            logger.debug("Loading statistics from local storage", initialStats);
-        } catch (e) {
-            logger.error("Error parsing local storage", e);
-        }
-        if (initialStats === null) {
-            initialStats = {streak: 0, high: 0};
-        }
-        setStatistics(initialStats);
-    }, []);
-
-    useEffect(() => {
-        localStorage.setItem('exerciseStatistics', JSON.stringify(statistics));
-        logger.debug("Saving statistics", statistics);
-    }, [statistics]);
+    const {statistics, startLesson, recordKeystroke, recordHint, finishLesson} = useStatistics();
 
     const clearHint = useCallback(() => {
         clearTimeout(hintTimer.current);
@@ -44,10 +26,11 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
     const showHint = useCallback(() => {
         const next = keyboard.length;
         if (next >= (exerciseStatus.example ?? "").length) return;
+        recordHint();
         clearTimeout(hintTimer.current);
         setHintIndex(next);
         hintTimer.current = setTimeout(() => setHintIndex(null), HINT_DURATION_MS);
-    }, [keyboard, exerciseStatus.example]);
+    }, [keyboard, exerciseStatus.example, recordHint]);
 
     // The hint is only valid for the current position and exercise
     useEffect(() => {
@@ -131,32 +114,29 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
             const value = e.target.value ?? "";
             const target = exerciseStatus.example ?? "";
 
-            if (target.toUpperCase().startsWith(value.toUpperCase())) {
+            const typedNewChar = value.length > keyboard.length;
+            const isCorrect = target.toUpperCase().startsWith(value.toUpperCase());
+            if (typedNewChar) {
+                recordKeystroke(isCorrect, isCorrect ? target[value.length - 1] : target[keyboard.length]);
+            }
+
+            if (isCorrect) {
                 setKeyboard(value);
-                setStatistics((s) => {
-                    const nextStreak = s.streak + 1;
-                    return {...s, streak: nextStreak};
-                });
 
                 if (value.length === target.length && target.length > 0) {
                     setWordSuccessfullyGuessed(true);
                     setTimeout(() => {
                         setWordSuccessfullyGuessed(false);
                         if (onLessonComplete && exerciseStatus.exercise.isLast) {
-                            onLessonComplete();
+                            onLessonComplete(finishLesson());
                         } else {
                             nextExercise();
                         }
                     }, 1000);
                 }
-            } else {
-                setStatistics((s) => ({
-                    streak: 0,
-                    high: Math.max(s.high, s.streak),
-                }));
             }
         },
-        [exerciseStatus.example, exerciseStatus.exercise.isLast, nextExercise, onLessonComplete]
+        [exerciseStatus.example, exerciseStatus.exercise.isLast, keyboard, nextExercise, onLessonComplete, recordKeystroke, finishLesson]
     );
 
     return {
@@ -167,6 +147,7 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
         statistics,
         hintIndex,
         showHint,
+        startLesson,
 
         // handlers
         onKeyDown,
@@ -184,7 +165,6 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
         // setters if needed externally
         setRevealed,
         setKeyboard,
-        setStatistics: setStatistics,
     };
 }
 

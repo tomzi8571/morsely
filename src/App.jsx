@@ -11,6 +11,7 @@ import {Viewport} from "./components/Viewport.jsx";
 import {useAppHeight} from "./hooks/useAppHeight.js";
 import {useLessonProgress} from "./hooks/useLessonProgress.js";
 import {LevelOverview} from "./components/LevelOverview.jsx";
+import {LessonSummary} from "./components/LessonSummary.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
 import {StreakIcon} from "./components/StreakIcon.jsx";
@@ -46,11 +47,17 @@ export function App({examples = Examples()}) {
 
     const [view, setView] = useState('overview');
     const overviewScroll = useRef(null);
-    const {isCompleted, markCompleted} = useLessonProgress();
+    const {isCompleted, markCompleted, getStars, recordStars} = useLessonProgress();
 
-    const handleLessonComplete = () => {
+    const [lessonResult, setLessonResult] = useState({accuracy: 100, correct: 0, total: 0});
+    const lessonLabel = Object.values(examples)[exerciseStatus.status.session]?.progressions?.[exerciseStatus.status.progression]?.introduced;
+    const goHome = () => setView('overview');
+
+    const handleLessonComplete = (result) => {
         markCompleted(exerciseStatus.status.session, exerciseStatus.status.progression);
-        setView('overview');
+        recordStars(exerciseStatus.status.session, exerciseStatus.status.progression, result.stars);
+        setLessonResult(result);
+        setView('summary');
     };
 
     const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete: handleLessonComplete});
@@ -58,6 +65,7 @@ export function App({examples = Examples()}) {
     const startLesson = (session, progression) => {
         exerciseStatus.selectLesson(session, progression);
         exerciseStatusManager.setKeyboard('');
+        exerciseStatusManager.startLesson(session, progression);
         setView('play');
     };
 
@@ -119,6 +127,20 @@ export function App({examples = Examples()}) {
         refocusKeyboardIfNecessary();
     };
 
+    if (view === 'summary') {
+        return (
+            <>
+                {addVersionInformation()}
+                <div className='app-container'>
+                    <LessonSummary {...lessonResult} lessonLabel={lessonLabel} onNext={goHome}/>
+                    <div className='footer'>
+                        <BottomBar onHome={goHome}/>
+                    </div>
+                </div>
+            </>
+        );
+    }
+
     if (view === 'overview') {
         return (
             <>
@@ -136,6 +158,7 @@ export function App({examples = Examples()}) {
                     <LevelOverview
                         examples={examples}
                         isCompleted={isCompleted}
+                        getStars={getStars}
                         onSelect={startLesson}
                         initialScrollTop={overviewScroll.current}
                         onScrollChange={(top) => {

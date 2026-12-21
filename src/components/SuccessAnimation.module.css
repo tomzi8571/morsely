@@ -1,0 +1,64 @@
+.animation {
+    width: 160px;
+    height: 160px;
+    overflow: visible;
+}
+
+.disc {
+    fill: var(--accent);
+    transform-origin: 60px 60px;
+    animation: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    transform-origin: 60px 60px;
+    animation: ripple 1.2s ease-out 0.4s 2 both;
+}
+
+.check {
+    fill: none;
+    stroke: var(--accent-contrast, #fff);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: draw 0.45s ease-out 0.35s forwards;
+}
+
+.spark {
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transform-box: view-box;
+    opacity: 0;
+    animation: burst 0.7s ease-out forwards;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes ripple {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes burst {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-8px) scale(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .disc, .ring, .check, .spark { animation: none; }
+    .check { stroke-dashoffset: 0; }
+    .ring, .spark { display: none; }
+}

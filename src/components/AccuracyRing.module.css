@@ -1,0 +1,118 @@
+.ring {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.ring > svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.track,
+.bar {
+    fill: none;
+    stroke-width: 9;
+}
+
+.track {
+    stroke: var(--border);
+}
+
+.bar {
+    stroke: var(--accent);
+    stroke-linecap: round;
+}
+
+.center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.stars {
+    position: relative;
+    display: flex;
+    gap: 0;
+}
+
+.starSlot {
+    position: relative;
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.star,
+.starEarned {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    fill: none;
+    stroke: #d99a00;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.starEarned {
+    fill: #f5b301;
+    stroke: #d99a00;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: starPop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes starPop {
+    from { transform: scale(0) rotate(-90deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.burst {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    fill: #f5b301;
+    opacity: 0;
+    pointer-events: none;
+    animation: particleBurst 0.9s cubic-bezier(0.1, 0.8, 0.25, 1) both;
+}
+
+@keyframes particleBurst {
+    0% { opacity: 1; transform: translate(var(--sx), var(--sy)) scale(0.1) rotate(0); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--scale, 1.5)) rotate(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .particle { display: none; }
+    .starEarned { animation: none; }
+}
+
+.value {
+    font-size: var(--fs-2xl, 1.75rem);
+    font-weight: 700;
+    color: var(--accent);
+}
