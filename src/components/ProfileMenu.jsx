@@ -42,7 +42,7 @@ export function ProfileMenu({profiles, activeId, onSwitch, onOpenSettings, refoc
             <button type="button" className={styles.trigger} aria-haspopup="menu" aria-expanded={open}
                     aria-label={`Profile: ${active.name}`} title={`Profile: ${active.name}`}
                     onClick={() => (open ? close() : setOpen(true))}>
-                <ProfileAvatar avatar={active.avatar} size={32}/>
+                <ProfileAvatar avatar={active.avatar} size={22}/>
             </button>
             {open && (
                 <div className={styles.panel} role="menu" aria-label="Profiles">
