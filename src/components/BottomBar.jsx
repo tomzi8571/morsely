@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import {SettingsMenu} from './SettingsMenu.jsx';
+import {ProfileMenu} from './ProfileMenu.jsx';
 import styles from './BottomBar.module.css';
 
 const HomeIcon = () => (
@@ -10,8 +10,8 @@ const HomeIcon = () => (
     </svg>
 );
 
-// Bottom navigation: home (level overview) and settings menu, spread evenly.
-export function BottomBar({onHome, refocusOnClose, current = false}) {
+// Bottom navigation: home (level overview) and the profile menu, spread evenly.
+export function BottomBar({onHome, profiles, activeId, onSwitchProfile, onOpenSettings, refocusOnClose, current = false}) {
     return (
         <nav className={`${styles.bar} allowClick`} aria-label="Main navigation">
             <div className={styles.slot}>
@@ -22,7 +22,8 @@ export function BottomBar({onHome, refocusOnClose, current = false}) {
                 </button>
             </div>
             <div className={styles.slot}>
-                <SettingsMenu refocusOnClose={refocusOnClose} placement="up"/>
+                <ProfileMenu profiles={profiles} activeId={activeId} onSwitch={onSwitchProfile}
+                             onOpenSettings={onOpenSettings} refocusOnClose={refocusOnClose}/>
             </div>
         </nav>
     );
@@ -30,6 +31,10 @@ export function BottomBar({onHome, refocusOnClose, current = false}) {
 
 BottomBar.propTypes = {
     onHome: PropTypes.func.isRequired,
+    profiles: PropTypes.array.isRequired,
+    activeId: PropTypes.string.isRequired,
+    onSwitchProfile: PropTypes.func.isRequired,
+    onOpenSettings: PropTypes.func.isRequired,
     refocusOnClose: PropTypes.bool,
     current: PropTypes.bool,
 };

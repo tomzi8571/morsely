@@ -1,0 +1,146 @@
+.page {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-4) var(--space-8);
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.title {
+    margin: 0;
+    text-align: center;
+    font-size: var(--fs-3xl);
+}
+
+.subtitle {
+    margin: var(--space-1) 0 var(--space-5);
+    text-align: center;
+    font-size: var(--fs-lg);
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.section {
+    margin-bottom: var(--space-6);
+    text-align: left;
+}
+
+.section h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--fs-md, 1rem);
+}
+
+.section p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.profiles {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.profileMain {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm, 8px);
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profileMain[aria-current='true'] {
+    border-color: var(--accent);
+}
+
+.profileName {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.badge {
+    font-size: var(--fs-xs);
+    color: var(--accent);
+}
+
+.input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm, 8px);
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+}
+
+.addForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.row {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.primary,
+.secondary,
+.danger {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm, 8px);
+    font: inherit;
+    font-size: var(--fs-sm, 0.9rem);
+    cursor: pointer;
+}
+
+.primary {
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-contrast, #fff);
+}
+
+.primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+.danger {
+    border: 1px solid #c0392b;
+    background: transparent;
+    color: #c0392b;
+}
+
+.credit {
+    margin-top: var(--space-2);
+    font-size: var(--fs-xs);
+}

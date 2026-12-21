@@ -1,6 +1,7 @@
 import {ExamplesPropType} from "./Examples.jsx";
 import {useEffect, useState} from "react";
 import {getLogger} from '../logger';
+import {profileStorage} from '../profiles/profileStorage.js';
 
 export function ExerciseStatus(examples) {
     const logger = getLogger('ExcerciseStatus');
@@ -15,7 +16,7 @@ export function ExerciseStatus(examples) {
     useEffect(() => {
         let initialStatus = null
         try {
-            initialStatus = JSON.parse(localStorage.getItem('exerciseStatus'))
+            initialStatus = JSON.parse(profileStorage.getItem('exerciseStatus'))
             logger.debug("Loading status from local storage", initialStatus);
         } catch (e) {
             logger.error("Error parsing local storage", e);
@@ -29,7 +30,7 @@ export function ExerciseStatus(examples) {
     // Update the local storage whenever the status changes
     useEffect(() => {
         logger.debug("Saving status to local storage", status);
-        localStorage.setItem('exerciseStatus', JSON.stringify(status));
+        profileStorage.setItem('exerciseStatus', JSON.stringify(status));
     }, [status]);
 
     const previousSession = () => {
@@ -178,6 +179,7 @@ export function ExerciseStatus(examples) {
         exercise: exerciseStatus(),
         example: currentWords[status.exercise],
         introduced: currentProgression.introduced,
+        lessonType: currentProgression.type ?? 'learn',
         description: sessions[status.session]?.description,
         subtitle: sessions[status.session]?.subtitle,
         selectSession,

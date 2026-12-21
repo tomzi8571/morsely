@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {ExamplesPropType} from './Examples.jsx';
 import {PullToRefresh} from './PullToRefresh.jsx';
 import {STAR_PATH} from '../utils/stars.js';
+import {LESSON_ICONS} from '../utils/lessonIcons.jsx';
 import styles from './LevelOverview.module.css';
 
 const ROW_HEIGHT = 104; // constant vertical distance between exercise icons
@@ -27,11 +28,12 @@ const centerX = (level, i, count) => {
 };
 const centerY = (i) => ROW_HEIGHT * i + ROW_HEIGHT / 2;
 
-function ExerciseIcon({label, done, stars = 0}) {
+function ExerciseIcon({label, icon, done, stars = 0, level, index}) {
+    const faceId = `exercise-face-${level}-${index}`; // unique per icon: gradient stops resolve --accent per node
     return (
         <svg className={styles.nodeIcon} viewBox="0 0 72 72" aria-hidden="true">
             <defs>
-                <radialGradient id="exercise-face" cx="35%" cy="25%" r="85%">
+                <radialGradient id={faceId} cx="35%" cy="25%" r="85%">
                     <stop offset="0" style={{stopColor: 'color-mix(in srgb, var(--accent) 65%, white)'}}/>
                     <stop offset="0.55" style={{stopColor: 'var(--accent)'}}/>
                     <stop offset="1" style={{stopColor: 'color-mix(in srgb, var(--accent) 80%, black)'}}/>
@@ -39,10 +41,12 @@ function ExerciseIcon({label, done, stars = 0}) {
             </defs>
             <ellipse cx="36" cy="38" rx="32" ry="20" style={{fill: 'color-mix(in srgb, var(--accent) 55%, black)'}}/>
             <rect x="4" y="30" width="64" height="8" style={{fill: 'color-mix(in srgb, var(--accent) 55%, black)'}}/>
-            <ellipse cx="36" cy="32" rx="32" ry="20" fill="url(#exercise-face)"/>
+            <ellipse cx="36" cy="32" rx="32" ry="20" fill={`url(#${faceId})`}/>
             <ellipse cx="29" cy="22" rx="13" ry="4" fill="#fff" opacity="0.3"/>
-            <text x="36" y={stars > 0 ? 33 : 38} textAnchor="middle" fontSize="18" fontWeight="700"
-                  fill="var(--accent-contrast)">{label}</text>
+            {LESSON_ICONS[icon] ?? (
+                <text x="36" y={stars > 0 ? 33 : 38} textAnchor="middle" fontSize="18" fontWeight="700"
+                      fill="var(--accent-contrast)">{label}</text>
+            )}
             {stars > 0 && (
                 <g>
                     {Array.from({length: stars}, (_, i) => (
@@ -62,7 +66,9 @@ function ExerciseIcon({label, done, stars = 0}) {
     );
 }
 
-ExerciseIcon.propTypes = {label: PropTypes.string, done: PropTypes.bool, stars: PropTypes.number};
+ExerciseIcon.propTypes = {
+    label: PropTypes.string, icon: PropTypes.string, done: PropTypes.bool, stars: PropTypes.number, level: PropTypes.number.isRequired, index: PropTypes.number.isRequired,
+};
 
 function trailPath(level, i, count) {
     const x1 = centerX(level, i, count), y1 = centerY(i);
@@ -117,7 +123,8 @@ export function LevelOverview({
         <PullToRefresh as="main" className={styles.overview} ref={containerRef} aria-label="Levels"
                        onScroll={(e) => onScrollChange?.(e.currentTarget.scrollTop)}>
             {levels.map((level, s) => (
-                <section className={styles.level} key={s} aria-labelledby={`level-${s}`}>
+                <section className={styles.level} key={s} aria-labelledby={`level-${s}`}
+                         style={{...(level.color && {'--accent': level.color}), '--accent-contrast': level.letterColor ?? '#fff'}}>
                     <header className={styles.levelHeader}>
                         <h2 className={styles.levelTitle} id={`level-${s}`}>Unit {s + 1} - {level.description}</h2>
                         {level.subtitle && <p className={styles.levelSubject}>{level.subtitle}</p>}
@@ -152,7 +159,7 @@ export function LevelOverview({
                                     aria-label={`Level ${s + 1}, exercise ${p + 1}: ${progression.introduced}${done ? ', finished' : ''}${done && getStars(s, p) ? `, ${getStars(s, p)} of 3 stars` : ''}`}
                                     onClick={() => onSelect(s, p)}
                                 >
-                                    <ExerciseIcon label={progression.introduced} done={done} stars={done ? getStars(s, p) : 0}/>
+                                    <ExerciseIcon label={progression.introduced} icon={progression.icon} done={done} stars={done ? getStars(s, p) : 0} level={s} index={p}/>
                                 </button>
                             );
                         })}

@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {starsFor} from '../utils/stars.js';
+import {profileStorage} from '../profiles/profileStorage.js';
 
 // Streak/high score keep their original key so existing users don't lose them
 const STREAK_KEY = 'exerciseStatistics';
@@ -8,7 +9,7 @@ export const ATTEMPTS_VERSION = 1;
 
 function readJson(key) {
     try {
-        return JSON.parse(localStorage.getItem(key));
+        return JSON.parse(profileStorage.getItem(key));
     } catch {
         return null;
     }
@@ -37,7 +38,7 @@ const newLesson = (session = 0, progression = 0) => ({
 const accuracyOf = ({correct, total}) => (total === 0 ? 100 : Math.round((correct / total) * 100));
 
 /**
- * All statistics of the application, persisted in localStorage:
+ * All statistics of the application, persisted per profile (profileStorage):
  *  - `statistics`: live streak and high score
  *  - `attempts`: append-only history, one entry per finished lesson (unit/exercise, time, duration,
  *    keystrokes, accuracy, stars, hints and per-letter correct/wrong counts) for later evaluation
@@ -48,11 +49,11 @@ export function useStatistics() {
     const lesson = useRef(newLesson());
 
     useEffect(() => {
-        localStorage.setItem(STREAK_KEY, JSON.stringify(statistics));
+        profileStorage.setItem(STREAK_KEY, JSON.stringify(statistics));
     }, [statistics]);
 
     useEffect(() => {
-        localStorage.setItem(ATTEMPTS_KEY, JSON.stringify({version: ATTEMPTS_VERSION, attempts}));
+        profileStorage.setItem(ATTEMPTS_KEY, JSON.stringify({version: ATTEMPTS_VERSION, attempts}));
     }, [attempts]);
 
     const startLesson = useCallback((session, progression) => {
