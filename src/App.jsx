@@ -175,7 +175,10 @@ function AppContent({examples, profiles, theme}) {
                         activeId={profiles.activeId}
                         onSwitch={profiles.switchProfile}
                         onAdd={profiles.addProfile}
-                        onRename={profiles.renameProfile}
+                        onUpdate={(id, name, avatar) => {
+                            profiles.renameProfile(id, name);
+                            profiles.updateAvatar(id, avatar);
+                        }}
                         onDelete={profiles.removeProfile}
                         theme={theme.theme}
                         onThemeChange={theme.setTheme}

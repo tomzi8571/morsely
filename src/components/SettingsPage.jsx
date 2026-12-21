@@ -1,13 +1,14 @@
 import {useState} from 'react';
 import PropTypes from 'prop-types';
 import {ProfileAvatar} from './ProfileAvatar.jsx';
-import {AVATARS} from '../profiles/profileStorage.js';
+import {AvatarPicker} from './AvatarPicker.jsx';
+import {DEFAULT_AVATAR} from '../avatars/avatars.js';
 import {THEMES} from '../hooks/useTheme.js';
 import styles from './SettingsPage.module.css';
 
 function AddProfileForm({onAdd, onCancel}) {
     const [name, setName] = useState('');
-    const [avatar, setAvatar] = useState(AVATARS[0]);
+    const [avatar, setAvatar] = useState(DEFAULT_AVATAR);
 
     const submit = (e) => {
         e.preventDefault();
@@ -19,15 +20,7 @@ function AddProfileForm({onAdd, onCancel}) {
         <form className={styles.addForm} onSubmit={submit}>
             <input className={styles.input} value={name} onChange={(e) => setName(e.target.value)}
                    placeholder="Name" aria-label="Profile name" maxLength={20} autoFocus/>
-            <div className={styles.avatars} role="radiogroup" aria-label="Avatar">
-                {AVATARS.map((a) => (
-                    <button type="button" key={a} role="radio" aria-checked={a === avatar}
-                            className={`${styles.avatarChoice} ${a === avatar ? styles.chosen : ''}`}
-                            onClick={() => setAvatar(a)}>
-                        <ProfileAvatar avatar={a} size={36}/>
-                    </button>
-                ))}
-            </div>
+            <AvatarPicker value={avatar} onChange={setAvatar}/>
             <div className={styles.row}>
                 <button type="submit" className={styles.primary} disabled={!name.trim()}>Add</button>
                 <button type="button" className={styles.secondary} onClick={onCancel}>Cancel</button>
@@ -38,24 +31,31 @@ function AddProfileForm({onAdd, onCancel}) {
 
 AddProfileForm.propTypes = {onAdd: PropTypes.func.isRequired, onCancel: PropTypes.func.isRequired};
 
-function ProfileRow({profile, active, canDelete, onSwitch, onRename, onDelete}) {
+function ProfileRow({profile, active, canDelete, onSwitch, onUpdate, onDelete}) {
     const [editing, setEditing] = useState(false);
     const [name, setName] = useState(profile.name);
+    const [avatar, setAvatar] = useState(profile.avatar);
 
     const save = (e) => {
         e.preventDefault();
-        onRename(profile.id, name);
+        onUpdate(profile.id, name, avatar);
         setEditing(false);
     };
 
     if (editing) {
         return (
             <li>
-                <form className={styles.profile} onSubmit={save}>
-                    <ProfileAvatar avatar={profile.avatar} size={32}/>
-                    <input className={styles.input} value={name} onChange={(e) => setName(e.target.value)}
-                           aria-label="Profile name" maxLength={20} autoFocus/>
-                    <button type="submit" className={styles.primary} disabled={!name.trim()}>Save</button>
+                <form className={styles.addForm} onSubmit={save}>
+                    <div className={styles.profile}>
+                        <ProfileAvatar avatar={avatar} size={32}/>
+                        <input className={styles.input} value={name} onChange={(e) => setName(e.target.value)}
+                               aria-label="Profile name" maxLength={20} autoFocus/>
+                    </div>
+                    <AvatarPicker value={avatar} onChange={setAvatar}/>
+                    <div className={styles.row}>
+                        <button type="submit" className={styles.primary} disabled={!name.trim()}>Save</button>
+                        <button type="button" className={styles.secondary} onClick={() => setEditing(false)}>Cancel</button>
+                    </div>
                 </form>
             </li>
         );
@@ -70,7 +70,7 @@ function ProfileRow({profile, active, canDelete, onSwitch, onRename, onDelete}) 
                 {active && <span className={styles.badge}>Active</span>}
             </button>
             <button type="button" className={styles.secondary} onClick={() => setEditing(true)}
-                    aria-label={`Rename ${profile.name}`}>Rename
+                    aria-label={`Edit ${profile.name}`}>Edit
             </button>
             {canDelete && (
                 <button type="button" className={styles.danger} aria-label={`Delete ${profile.name}`}
@@ -87,11 +87,11 @@ ProfileRow.propTypes = {
     active: PropTypes.bool,
     canDelete: PropTypes.bool,
     onSwitch: PropTypes.func.isRequired,
-    onRename: PropTypes.func.isRequired,
+    onUpdate: PropTypes.func.isRequired,
     onDelete: PropTypes.func.isRequired,
 };
 
-export function SettingsPage({profiles, activeId, onSwitch, onAdd, onRename, onDelete, theme, onThemeChange}) {
+export function SettingsPage({profiles, activeId, onSwitch, onAdd, onUpdate, onDelete, theme, onThemeChange}) {
     const [adding, setAdding] = useState(false);
     const version = import.meta.env.VITE_APP_VERSION || '';
 
@@ -106,7 +106,7 @@ export function SettingsPage({profiles, activeId, onSwitch, onAdd, onRename, onD
                     {profiles.map((p) => (
                         <ProfileRow key={p.id} profile={p} active={p.id === activeId}
                                     canDelete={profiles.length > 1}
-                                    onSwitch={onSwitch} onRename={onRename} onDelete={onDelete}/>
+                                    onSwitch={onSwitch} onUpdate={onUpdate} onDelete={onDelete}/>
                     ))}
                 </ul>
                 {adding ? (
@@ -138,6 +138,11 @@ export function SettingsPage({profiles, activeId, onSwitch, onAdd, onRename, onD
             <section className={styles.section} aria-labelledby="settings-about">
                 <h3 id="settings-about">About</h3>
                 <p>Morsely &copy; {new Date().getFullYear()} Thomas Zillinger. All rights reserved.</p>
+                <p className={styles.credit}>
+                    Thank you to the <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a>{' '}
+                    project for the avatar icons. Graphics &copy; Twitter, Inc and other contributors, used under the{' '}
+                    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> license.
+                </p>
             </section>
         </main>
     );
@@ -148,7 +153,7 @@ SettingsPage.propTypes = {
     activeId: PropTypes.string.isRequired,
     onSwitch: PropTypes.func.isRequired,
     onAdd: PropTypes.func.isRequired,
-    onRename: PropTypes.func.isRequired,
+    onUpdate: PropTypes.func.isRequired,
     onDelete: PropTypes.func.isRequired,
     theme: PropTypes.string.isRequired,
     onThemeChange: PropTypes.func.isRequired,

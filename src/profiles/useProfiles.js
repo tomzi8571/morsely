@@ -24,6 +24,10 @@ export function useProfiles() {
         update((prev) => ({...prev, profiles: prev.profiles.map((p) => (p.id === id ? {...p, name: trimmed} : p))}));
     }, [update]);
 
+    const updateAvatar = useCallback((id, avatar) => {
+        update((prev) => ({...prev, profiles: prev.profiles.map((p) => (p.id === id ? {...p, avatar} : p))}));
+    }, [update]);
+
     const switchProfile = useCallback((id) => {
         update((prev) => (prev.profiles.some((p) => p.id === id) ? {...prev, activeId: id} : prev));
     }, [update]);
@@ -41,6 +45,6 @@ export function useProfiles() {
         profiles: state.profiles,
         activeId: state.activeId,
         active: state.profiles.find((p) => p.id === state.activeId),
-        addProfile, renameProfile, switchProfile, removeProfile,
+        addProfile, renameProfile, updateAvatar, switchProfile, removeProfile,
     };
 }

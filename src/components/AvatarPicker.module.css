@@ -1,0 +1,51 @@
+.picker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.tabs {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.tab {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+.activeTab {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast, #fff);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: var(--space-2);
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm, 8px);
+    background: transparent;
+    cursor: pointer;
+}
+
+.chosen {
+    border-color: var(--accent);
+    background: var(--bg-elev);
+}

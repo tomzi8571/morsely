@@ -2,13 +2,13 @@
 // the list of profiles and the active one live under the global `profiles` key.
 // All access goes through `backend`, so a sync system can be plugged in with `setStorageBackend`.
 
+import {DEFAULT_AVATAR} from '../avatars/avatars.js';
+
 const PROFILES_KEY = 'profiles';
 const PROFILES_VERSION = 1;
 
 // Keys that belong to a single learner (also the keys migrated from the pre-profile app)
 export const PROFILE_DATA_KEYS = ['exerciseStatus', 'completedLessons', 'lessonStars', 'exerciseStatistics', 'lessonAttempts'];
-
-export const AVATARS = ['🦊', '🐼', '🐙', '🦉', '🐸', '🐯', '🦄', '🐳'];
 
 let backend = {
     getItem: (key) => localStorage.getItem(key),
@@ -25,7 +25,7 @@ const scopedKey = (id, key) => `profile:${id}:${key}`;
 
 const newId = () => (globalThis.crypto?.randomUUID?.() ?? `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`);
 
-export function createProfile(name, avatar = AVATARS[0]) {
+export function createProfile(name, avatar = DEFAULT_AVATAR) {
     return {id: newId(), name: name.trim() || 'Player', avatar, createdAt: Date.now()};
 }
 
