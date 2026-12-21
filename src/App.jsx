@@ -11,6 +11,7 @@ import {Viewport} from "./components/Viewport.jsx";
 import {useAppHeight} from "./hooks/useAppHeight.js";
 import {useLessonProgress} from "./hooks/useLessonProgress.js";
 import {LevelOverview} from "./components/LevelOverview.jsx";
+import {LessonSummary} from "./components/LessonSummary.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
 import {StreakIcon} from "./components/StreakIcon.jsx";
@@ -48,9 +49,13 @@ export function App({examples = Examples()}) {
     const overviewScroll = useRef(null);
     const {isCompleted, markCompleted} = useLessonProgress();
 
-    const handleLessonComplete = () => {
+    const [lessonResult, setLessonResult] = useState({accuracy: 100, correct: 0, total: 0});
+    const goHome = () => setView('overview');
+
+    const handleLessonComplete = (result) => {
         markCompleted(exerciseStatus.status.session, exerciseStatus.status.progression);
-        setView('overview');
+        setLessonResult(result);
+        setView('summary');
     };
 
     const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete: handleLessonComplete});
@@ -58,6 +63,7 @@ export function App({examples = Examples()}) {
     const startLesson = (session, progression) => {
         exerciseStatus.selectLesson(session, progression);
         exerciseStatusManager.setKeyboard('');
+        exerciseStatusManager.resetLessonStats();
         setView('play');
     };
 
@@ -118,6 +124,20 @@ export function App({examples = Examples()}) {
         logger.debug('MorseKeyIcon icon clicked! Animation triggered.');
         refocusKeyboardIfNecessary();
     };
+
+    if (view === 'summary') {
+        return (
+            <>
+                {addVersionInformation()}
+                <div className='app-container'>
+                    <LessonSummary {...lessonResult} onNext={goHome}/>
+                    <div className='footer'>
+                        <BottomBar onHome={goHome}/>
+                    </div>
+                </div>
+            </>
+        );
+    }
 
     if (view === 'overview') {
         return (

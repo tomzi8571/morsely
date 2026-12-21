@@ -13,6 +13,7 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
     const [hintIndex, setHintIndex] = useState(null);
     const hintTimer = useRef(null);
     const [keyboard, setKeyboard] = useState("");
+    const lessonKeys = useRef({correct: 0, total: 0}); // keystrokes of the current lesson
     const [wordSuccessfullyGuessed, setWordSuccessfullyGuessed] = useState(false);
     const [statistics, setStatistics] = useState({streak: 0, high: 0});
 
@@ -55,6 +56,16 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
     }, [keyboard, exerciseStatus.example, clearHint]);
 
     useEffect(() => () => clearTimeout(hintTimer.current), []);
+
+    const resetLessonStats = useCallback(() => {
+        lessonKeys.current = {correct: 0, total: 0};
+    }, []);
+
+    // Accuracy of the current lesson in percent (correct keystrokes / all keystrokes)
+    const getLessonResult = useCallback(() => {
+        const {correct, total} = lessonKeys.current;
+        return {correct, total, accuracy: total === 0 ? 100 : Math.round((correct / total) * 100)};
+    }, []);
 
     const resetForNext = useCallback(() => {
         setKeyboard("");
@@ -131,7 +142,12 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
             const value = e.target.value ?? "";
             const target = exerciseStatus.example ?? "";
 
+            const typedNewChar = value.length > keyboard.length;
             if (target.toUpperCase().startsWith(value.toUpperCase())) {
+                if (typedNewChar) {
+                    lessonKeys.current.correct += 1;
+                    lessonKeys.current.total += 1;
+                }
                 setKeyboard(value);
                 setStatistics((s) => {
                     const nextStreak = s.streak + 1;
@@ -143,20 +159,21 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
                     setTimeout(() => {
                         setWordSuccessfullyGuessed(false);
                         if (onLessonComplete && exerciseStatus.exercise.isLast) {
-                            onLessonComplete();
+                            onLessonComplete(getLessonResult());
                         } else {
                             nextExercise();
                         }
                     }, 1000);
                 }
             } else {
+                if (typedNewChar) lessonKeys.current.total += 1;
                 setStatistics((s) => ({
                     streak: 0,
                     high: Math.max(s.high, s.streak),
                 }));
             }
         },
-        [exerciseStatus.example, exerciseStatus.exercise.isLast, nextExercise, onLessonComplete]
+        [exerciseStatus.example, exerciseStatus.exercise.isLast, keyboard, nextExercise, onLessonComplete, getLessonResult]
     );
 
     return {
@@ -167,6 +184,7 @@ export function ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplet
         statistics,
         hintIndex,
         showHint,
+        resetLessonStats,
 
         // handlers
         onKeyDown,
