@@ -1,5 +1,8 @@
 # Ideas
 
+Status legend: `- [ ] Planned` is open. When an idea is implemented, change it to `- [x] Done` and add the user story
+or PR, e.g. `- [x] Done (US-05, #7)`.
+
 ## [Learning Method]
 
 ### Adopt the Koch method for learning morse code
@@ -141,3 +144,23 @@
 
 - **Strategy:** Add unit/component tests and a Lighthouse check in CI; the repo has no tests today.
 - [ ] Planned
+
+## [Done]
+
+Implemented ideas, with their user story (see [user-stories](user-stories/)).
+
+### Level overview with exercise trail
+
+- [x] Done (US-03, polished in US-06, US-07, US-09)
+
+### Reveal hint for the next letter
+
+- [x] Done (US-05)
+
+### Bottom navigation bar (Home and Settings) on all pages
+
+- [x] Done (US-04, US-08)
+
+### Mobile viewport height and keyboard input fixes
+
+- [x] Done (US-01, US-02)
