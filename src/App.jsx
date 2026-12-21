@@ -18,6 +18,10 @@ import {StreakIcon} from "./components/StreakIcon.jsx";
 import {HighscoreIcon} from "./components/HighscoreIcon.jsx";
 import {RevealButton} from "./components/RevealButton.jsx";
 import {BottomBar} from './components/BottomBar.jsx';
+import {SettingsPage} from './components/SettingsPage.jsx';
+import {ProfileAvatar} from './components/ProfileAvatar.jsx';
+import {useProfiles} from './profiles/useProfiles.js';
+import {useTheme} from './hooks/useTheme.js';
 import {PullToRefresh} from './components/PullToRefresh.jsx';
 import {useServiceWorkerUpdater} from './components/useServiceWorkerUpdater.jsx';
 import {getLogger} from './logger';
@@ -39,7 +43,7 @@ function shouldAutoFocusInput() {
     return hasHardwareKeyboard() || !isMobileDevice();
 }
 
-export function App({examples = Examples()}) {
+function AppContent({examples, profiles, theme}) {
     const exerciseStatus = ExerciseStatus(examples);
     const viewport = Viewport(false);
     const pwaUpdateCheckEvery = 12 * 60 * 60 * 1000; // 12 hours in milliseconds
@@ -63,6 +67,17 @@ export function App({examples = Examples()}) {
     };
 
     const exerciseStatusManager = ExerciseStatusManager(exerciseStatus, viewport, {onLessonComplete: handleLessonComplete});
+
+    const bottomBar = (props = {}) => (
+        <BottomBar
+            onHome={goHome}
+            profiles={profiles.profiles}
+            activeId={profiles.activeId}
+            onSwitchProfile={profiles.switchProfile}
+            onOpenSettings={() => setView('settings')}
+            {...props}
+        />
+    );
 
     const goHome = () => {
         overviewScroll.current = null; // ignore the old position, jump to the last lesson instead
@@ -143,7 +158,30 @@ export function App({examples = Examples()}) {
                 <div className='app-container'>
                     <LessonSummary {...lessonResult} lessonLabel={lessonLabel} onNext={goHome}/>
                     <div className='footer'>
-                        <BottomBar onHome={goHome}/>
+                        {bottomBar()}
+                    </div>
+                </div>
+            </>
+        );
+    }
+
+    if (view === 'settings') {
+        return (
+            <>
+                {addVersionInformation()}
+                <div className='app-container'>
+                    <SettingsPage
+                        profiles={profiles.profiles}
+                        activeId={profiles.activeId}
+                        onSwitch={profiles.switchProfile}
+                        onAdd={profiles.addProfile}
+                        onRename={profiles.renameProfile}
+                        onDelete={profiles.removeProfile}
+                        theme={theme.theme}
+                        onThemeChange={theme.setTheme}
+                    />
+                    <div className='footer'>
+                        {bottomBar()}
                     </div>
                 </div>
             </>
@@ -157,7 +195,10 @@ export function App({examples = Examples()}) {
                 <div className='app-container'>
                     <div className='header allowClick'>
                         <div className="header-bar">
-                            <h1 className="overview-title">Morsely</h1>
+                            <h1 className="overview-title">
+                                <ProfileAvatar avatar={profiles.active.avatar} size={30}/>
+                                <span>{profiles.active.name}</span>
+                            </h1>
                             <span className="header-bar-icons">
                                 <StreakIcon value={exerciseStatusManager.statistics.streak}/>
                                 <HighscoreIcon value={exerciseStatusManager.statistics.high}/>
@@ -177,7 +218,7 @@ export function App({examples = Examples()}) {
                         }}
                     />
                     <div className='footer'>
-                        <BottomBar onHome={goHome} current/>
+                        {bottomBar({current: true})}
                     </div>
                 </div>
             </>
@@ -234,16 +275,25 @@ export function App({examples = Examples()}) {
                 </div>
                 <Progression status={exerciseStatus}/>
                 <div className='footer'>
-                    <BottomBar
-                        onHome={goHome}
-                        refocusOnClose={shouldAutoFocus}
-                    />
+                    {bottomBar({refocusOnClose: shouldAutoFocus})}
                 </div>
             </PullToRefresh>
         </>
     )
 }
 
+AppContent.propTypes = {
+    examples: ExamplesPropType,
+    profiles: PropTypes.object.isRequired,
+    theme: PropTypes.object.isRequired,
+}
+
+// Learner-specific state lives in AppContent, which is remounted (via key) when the profile changes
+export function App({examples = Examples()}) {
+    const profiles = useProfiles();
+    const theme = useTheme();
+    return <AppContent key={profiles.activeId} examples={examples} profiles={profiles} theme={theme}/>;
+}
 
 App.propTypes = {
     examples: ExamplesPropType,

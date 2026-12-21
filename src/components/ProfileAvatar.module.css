@@ -1,0 +1,10 @@
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--bg-elev);
+    border: 2px solid color-mix(in oklab, var(--accent) 50%, var(--border) 50%);
+    line-height: 1;
+}
