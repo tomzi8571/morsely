@@ -50,6 +50,7 @@ export function App({examples = Examples()}) {
     const {isCompleted, markCompleted, getStars, recordStars} = useLessonProgress();
 
     const [lessonResult, setLessonResult] = useState({accuracy: 100, correct: 0, total: 0});
+    const lessonLabel = Object.values(examples)[exerciseStatus.status.session]?.progressions?.[exerciseStatus.status.progression]?.introduced;
     const goHome = () => setView('overview');
 
     const handleLessonComplete = (result) => {
@@ -131,7 +132,7 @@ export function App({examples = Examples()}) {
             <>
                 {addVersionInformation()}
                 <div className='app-container'>
-                    <LessonSummary {...lessonResult} onNext={goHome}/>
+                    <LessonSummary {...lessonResult} lessonLabel={lessonLabel} onNext={goHome}/>
                     <div className='footer'>
                         <BottomBar onHome={goHome}/>
                     </div>
