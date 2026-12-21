@@ -168,8 +168,13 @@ body {
     background: var(--bg);
     color: var(--text);
     font-size: var(--fs-base);
-    /**Height of the keyboard to ensure the footer is always at the bottom of the viewport.**/
-    padding-bottom: env(keyboard-inset-height, 0px);
+    /* --app-height already excludes the on-screen keyboard; adding its inset again leaves a gap above the footer */
+}
+
+/* The app only moves with the visual viewport when the browser scrolls it (e.g. iOS keyboard) */
+.app-container {
+    position: relative;
+    top: var(--app-top, 0px);
 }
 
 .header,
