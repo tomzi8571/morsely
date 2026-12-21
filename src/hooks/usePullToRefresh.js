@@ -1,8 +1,8 @@
 import {useRef, useState} from 'react';
 
-const THRESHOLD = 50;
+const MAX_PULL = 50; // the indicator stops here, which is also where releasing reloads
+const THRESHOLD = MAX_PULL;
 const SHOW_AFTER = 20; // small pulls (e.g. a scroll gesture) stay invisible
-const MAX_PULL = 80;
 const RESISTANCE = 0.5;
 
 // Pull down at the top of a scroll container to trigger `onRefresh`.
