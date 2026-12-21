@@ -157,7 +157,7 @@ or PR, e.g. `- [x] Done (US-05, #7)`.
   (accuracy), hints used, per-letter correct/wrong counts, streak and high score. Use a versioned schema so it can
   be migrated, and keep the history append-only.
 - **Consumers:** lesson success page (US-10), stats page, achievements.
-- [ ] Planned
+- [x] Done (US-10, #13): `src/statistics/useStatistics.js`; history under `lessonAttempts` (versioned), streak/high score under `exerciseStatistics`.
 
 ## [Done]
 

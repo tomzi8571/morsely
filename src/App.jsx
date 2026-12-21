@@ -11,7 +11,6 @@ import {Viewport} from "./components/Viewport.jsx";
 import {useAppHeight} from "./hooks/useAppHeight.js";
 import {useLessonProgress} from "./hooks/useLessonProgress.js";
 import {LevelOverview} from "./components/LevelOverview.jsx";
-import {starsFor} from "./utils/stars.js";
 import {LessonSummary} from "./components/LessonSummary.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
@@ -55,7 +54,7 @@ export function App({examples = Examples()}) {
 
     const handleLessonComplete = (result) => {
         markCompleted(exerciseStatus.status.session, exerciseStatus.status.progression);
-        recordStars(exerciseStatus.status.session, exerciseStatus.status.progression, starsFor(result.accuracy));
+        recordStars(exerciseStatus.status.session, exerciseStatus.status.progression, result.stars);
         setLessonResult(result);
         setView('summary');
     };
@@ -65,7 +64,7 @@ export function App({examples = Examples()}) {
     const startLesson = (session, progression) => {
         exerciseStatus.selectLesson(session, progression);
         exerciseStatusManager.setKeyboard('');
-        exerciseStatusManager.resetLessonStats();
+        exerciseStatusManager.startLesson(session, progression);
         setView('play');
     };
 
