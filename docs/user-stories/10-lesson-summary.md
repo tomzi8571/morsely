@@ -23,3 +23,4 @@ Finishing a lesson drops the user straight back on the overview with no feedback
 - Three outlined stars in the ring fill (animated) at 25%, 60% and 90% accuracy.
 - The best star count per lesson is stored in `localStorage` (`lessonStars`) and shown under the lesson icon on the overview. Only full stars are shown; lessons not completed (or with 0 stars) show none.
 - Statistics refactor: streak/high score and a per-lesson history (unit/exercise, time, duration, keystrokes, accuracy, stars, hints, per-letter correct/wrong) live in the new `useStatistics` hook (`src/statistics/useStatistics.js`) and are persisted in `localStorage` (`exerciseStatistics`, versioned `lessonAttempts`). The high score now also updates while the streak grows.
+- Pull-to-refresh: pulling down at the top of the overview (80px, with a "Pull to reload" indicator) reloads the app (`usePullToRefresh`). The overview uses `overscroll-behavior: contain`, so the browser's own gesture doesn't apply.
