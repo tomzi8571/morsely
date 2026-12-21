@@ -13,7 +13,7 @@ export const PullToRefresh = forwardRef(function PullToRefresh(
     useImperativeHandle(ref, () => containerRef.current);
     const refresh = usePullToRefresh(containerRef, onRefresh);
 
-    const indicator = (refresh.pull > 0 || refresh.refreshing) && (
+    const indicator = refresh.visible && (
         <div className={styles.pullIndicator} role="status"
              style={{transform: `translate(-50%, ${refresh.refreshing ? 40 : refresh.pull - 40}px)`}}>
             <svg viewBox="0 0 24 24" aria-hidden="true"

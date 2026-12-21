@@ -1,7 +1,8 @@
 import {useRef, useState} from 'react';
 
-const THRESHOLD = 80;
-const MAX_PULL = 120;
+const THRESHOLD = 50;
+const SHOW_AFTER = 20; // small pulls (e.g. a scroll gesture) stay invisible
+const MAX_PULL = 80;
 const RESISTANCE = 0.5;
 
 // Pull down at the top of a scroll container to trigger `onRefresh`.
@@ -40,6 +41,7 @@ export function usePullToRefresh(containerRef, onRefresh) {
     return {
         pull,
         refreshing,
+        visible: pull >= SHOW_AFTER || refreshing,
         ready: pull >= THRESHOLD,
         handlers: {onTouchStart, onTouchMove, onTouchEnd, onTouchCancel: onTouchEnd},
     };
