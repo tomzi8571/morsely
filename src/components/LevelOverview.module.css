@@ -128,8 +128,14 @@
 }
 
 /* Unfinished: same icon, faded and gray */
+.pending {
+    --accent: #d9dce1; /* same neutral gray for every unit */
+    --accent-contrast: #fff;
+    --label-outline: none;
+}
+
 .pending .nodeIcon {
-    filter: grayscale(1) brightness(1.3) contrast(0.85) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12));
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12));
 }
 
 .next .nodeIcon {

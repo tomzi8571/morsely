@@ -27,8 +27,8 @@ const centerX = (level, i, count) => {
 };
 const centerY = (i) => ROW_HEIGHT * i + ROW_HEIGHT / 2;
 
-function ExerciseIcon({label, done, stars = 0, level}) {
-    const faceId = `exercise-face-${level}`;
+function ExerciseIcon({label, done, stars = 0, level, index}) {
+    const faceId = `exercise-face-${level}-${index}`; // unique per icon: gradient stops resolve --accent per node
     return (
         <svg className={styles.nodeIcon} viewBox="0 0 72 72" aria-hidden="true">
             <defs>
@@ -64,7 +64,7 @@ function ExerciseIcon({label, done, stars = 0, level}) {
 }
 
 ExerciseIcon.propTypes = {
-    label: PropTypes.string, done: PropTypes.bool, stars: PropTypes.number, level: PropTypes.number.isRequired,
+    label: PropTypes.string, done: PropTypes.bool, stars: PropTypes.number, level: PropTypes.number.isRequired, index: PropTypes.number.isRequired,
 };
 
 function trailPath(level, i, count) {
@@ -156,7 +156,7 @@ export function LevelOverview({
                                     aria-label={`Level ${s + 1}, exercise ${p + 1}: ${progression.introduced}${done ? ', finished' : ''}${done && getStars(s, p) ? `, ${getStars(s, p)} of 3 stars` : ''}`}
                                     onClick={() => onSelect(s, p)}
                                 >
-                                    <ExerciseIcon label={progression.introduced} done={done} stars={done ? getStars(s, p) : 0} level={s}/>
+                                    <ExerciseIcon label={progression.introduced} done={done} stars={done ? getStars(s, p) : 0} level={s} index={p}/>
                                 </button>
                             );
                         })}
