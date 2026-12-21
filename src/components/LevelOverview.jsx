@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import {ExamplesPropType} from './Examples.jsx';
 import {PullToRefresh} from './PullToRefresh.jsx';
 import {STAR_PATH} from '../utils/stars.js';
-import {unitColor} from '../utils/unitColors.js';
 import styles from './LevelOverview.module.css';
 
 const ROW_HEIGHT = 104; // constant vertical distance between exercise icons
@@ -122,7 +121,7 @@ export function LevelOverview({
                        onScroll={(e) => onScrollChange?.(e.currentTarget.scrollTop)}>
             {levels.map((level, s) => (
                 <section className={styles.level} key={s} aria-labelledby={`level-${s}`}
-                         style={{'--accent': unitColor(s).color, '--accent-contrast': '#fff', '--label-outline': unitColor(s).outline ?? 'none'}}>
+                         style={{...(level.color && {'--accent': level.color}), '--accent-contrast': '#fff', '--label-outline': level.outline ?? 'none'}}>
                     <header className={styles.levelHeader}>
                         <h2 className={styles.levelTitle} id={`level-${s}`}>Unit {s + 1} - {level.description}</h2>
                         {level.subtitle && <p className={styles.levelSubject}>{level.subtitle}</p>}

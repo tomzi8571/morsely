@@ -7,7 +7,11 @@ export const ProgressionPropType = PropTypes.shape({
 });
 
 export const SessionPropType = PropTypes.shape({
-    description: PropTypes.string.isRequired, progressions: PropTypes.arrayOf(ProgressionPropType.isRequired).isRequired
+    description: PropTypes.string.isRequired,
+    subtitle: PropTypes.string,
+    color: PropTypes.string, // unit accent colour for the home screen
+    outline: PropTypes.string, // optional letter outline for light colours
+    progressions: PropTypes.arrayOf(ProgressionPropType.isRequired).isRequired
 });
 
 // The top-level Examples() return value: keys like "1", "2", ... mapping to sessions
@@ -18,6 +22,7 @@ export function Examples() {
         "1": {
             "description": "Foundations (single + symmetric)",
             "subtitle": "E, T, I, M, A, N",
+            "color": "#0ea5e9",
             "progressions": [
                 {
                     "introduced": "E + T",
@@ -114,6 +119,7 @@ export function Examples() {
         "2": {
             "description": "2–3 symbol core families",
             "subtitle": "S, O, R, D",
+            "color": "#8b5cf6",
             "progressions": [
                 {
                     "introduced": "S",
@@ -192,6 +198,7 @@ export function Examples() {
         "3": {
             "description": "A-family (.- prefix)",
             "subtitle": "L, W, J, P",
+            "color": "#ef4444",
             "progressions": [
                 {
                     "introduced": "L",
@@ -270,6 +277,7 @@ export function Examples() {
         "4": {
             "description": "N/K-family (-. prefix)",
             "subtitle": "K, X, C, Y",
+            "color": "#f97316",
             "progressions": [
                 {
                     "introduced": "K",
@@ -341,6 +349,8 @@ export function Examples() {
         "5": {
             "description": "M/G/O-family (-- prefix)",
             "subtitle": "G, Z, Q (O review)",
+            "color": "#ffdd00",
+            "outline": "#b38f00", // faint edge so white letters stay readable on a light colour
             "progressions": [
                 {
                     "introduced": "G",
@@ -394,6 +404,7 @@ export function Examples() {
         "6": {
             "description": "S/H/V/F-family (dot-heavy)",
             "subtitle": "H, V, F (S review)",
+            "color": "#22c55e",
             "progressions": [
                 {
                     "introduced": "H",
@@ -448,6 +459,7 @@ export function Examples() {
         "7": {
             "description": "I/U-family + singles review",
             "subtitle": "U (I review)",
+            "color": "#0ea5e9",
             "progressions": [
                 {
                     "introduced": "U",
@@ -470,6 +482,7 @@ export function Examples() {
         "8": {
             "description": "Tricky contrasts",
             "subtitle": "B",
+            "color": "#8b5cf6",
             "progressions": [
                 {
                     "introduced": "B",
