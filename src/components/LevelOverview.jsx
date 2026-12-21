@@ -40,13 +40,13 @@ function ExerciseIcon({label, done, stars = 0}) {
             <rect x="4" y="30" width="64" height="8" style={{fill: 'color-mix(in srgb, var(--accent) 55%, black)'}}/>
             <ellipse cx="36" cy="32" rx="32" ry="20" fill="url(#exercise-face)"/>
             <ellipse cx="29" cy="22" rx="13" ry="4" fill="#fff" opacity="0.3"/>
-            <text x="36" y="38" textAnchor="middle" fontSize="18" fontWeight="700"
+            <text x="36" y={stars > 0 ? 33 : 38} textAnchor="middle" fontSize="18" fontWeight="700"
                   fill="var(--accent-contrast)">{label}</text>
             {stars > 0 && (
                 <g>
                     {Array.from({length: stars}, (_, i) => (
                         <path key={i} d={STAR_PATH} className={styles.nodeStar}
-                              transform={`translate(${36 - stars * 9 + i * 18} 52) scale(0.75)`}/>
+                              transform={`translate(${36 - stars * 6 + i * 12} 36) scale(0.5)`}/>
                     ))}
                 </g>
             )}
