@@ -126,3 +126,10 @@
 @media (prefers-reduced-motion: reduce) {
     .next::before { animation: none; }
 }
+
+.nodeStar {
+    fill: #f5b301;
+    stroke: #d99a00;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}

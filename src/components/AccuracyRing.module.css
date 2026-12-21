@@ -4,7 +4,7 @@
     height: 150px;
 }
 
-.ring svg {
+.ring > svg {
     width: 100%;
     height: 100%;
     transform: rotate(-90deg);
@@ -25,12 +25,54 @@
     stroke-linecap: round;
 }
 
-.value {
+.center {
     position: absolute;
     inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 4px;
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+}
+
+.star,
+.starEarned {
+    width: 20px;
+    height: 20px;
+}
+
+.star {
+    fill: var(--bg-elev);
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.starEarned {
+    fill: #f5b301;
+    stroke: #d99a00;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: starPop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes starPop {
+    from { transform: scale(0) rotate(-90deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .starEarned { animation: none; }
+}
+
+.value {
     font-size: var(--fs-2xl, 1.75rem);
     font-weight: 700;
     color: var(--accent);

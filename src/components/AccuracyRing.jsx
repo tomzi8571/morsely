@@ -1,9 +1,11 @@
 import {useEffect, useState} from 'react';
 import PropTypes from 'prop-types';
+import {STAR_PATH, STAR_THRESHOLDS, starsFor} from '../utils/stars.js';
 import styles from './AccuracyRing.module.css';
 
 const RADIUS = 52;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const STAR_COUNT = STAR_THRESHOLDS.length;
 
 // Circle that fills from 0 to `percent` (and counts the number up) after `delay` ms
 export function AccuracyRing({percent, delay = 0, duration = 1400}) {
@@ -30,6 +32,8 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
         };
     }, [percent, delay, duration, reduceMotion]);
 
+    const earned = starsFor(percent);
+
     return (
         <div className={styles.ring} role="img" aria-label={`Accuracy ${percent} percent`}>
             <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -38,7 +42,18 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
                         strokeDasharray={CIRCUMFERENCE}
                         strokeDashoffset={CIRCUMFERENCE * (1 - value / 100)}/>
             </svg>
-            <span className={styles.value}>{Math.round(value)}%</span>
+            <div className={styles.center}>
+                <span className={styles.value}>{Math.round(value)}%</span>
+                <div className={styles.stars} aria-hidden="true">
+                    {Array.from({length: STAR_COUNT}, (_, i) => (
+                        <svg key={i} viewBox="0 0 24 24"
+                             className={i < earned ? styles.starEarned : styles.star}
+                             style={{animationDelay: `${delay + duration + i * 250}ms`}}>
+                            <path d={STAR_PATH}/>
+                        </svg>
+                    ))}
+                </div>
+            </div>
         </div>
     );
 }

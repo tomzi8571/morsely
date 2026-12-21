@@ -11,6 +11,7 @@ import {Viewport} from "./components/Viewport.jsx";
 import {useAppHeight} from "./hooks/useAppHeight.js";
 import {useLessonProgress} from "./hooks/useLessonProgress.js";
 import {LevelOverview} from "./components/LevelOverview.jsx";
+import {starsFor} from "./utils/stars.js";
 import {LessonSummary} from "./components/LessonSummary.jsx";
 import {KeyboardCaptureInput} from "./components/KeyboardCaptureInput.jsx";
 import {ExerciseStatusManager} from "./components/ExerciseStatusManager.jsx";
@@ -47,13 +48,14 @@ export function App({examples = Examples()}) {
 
     const [view, setView] = useState('overview');
     const overviewScroll = useRef(null);
-    const {isCompleted, markCompleted} = useLessonProgress();
+    const {isCompleted, markCompleted, getStars, recordStars} = useLessonProgress();
 
     const [lessonResult, setLessonResult] = useState({accuracy: 100, correct: 0, total: 0});
     const goHome = () => setView('overview');
 
     const handleLessonComplete = (result) => {
         markCompleted(exerciseStatus.status.session, exerciseStatus.status.progression);
+        recordStars(exerciseStatus.status.session, exerciseStatus.status.progression, starsFor(result.accuracy));
         setLessonResult(result);
         setView('summary');
     };
@@ -156,6 +158,7 @@ export function App({examples = Examples()}) {
                     <LevelOverview
                         examples={examples}
                         isCompleted={isCompleted}
+                        getStars={getStars}
                         onSelect={startLesson}
                         initialScrollTop={overviewScroll.current}
                         onScrollChange={(top) => {

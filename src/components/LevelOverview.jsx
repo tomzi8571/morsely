@@ -1,6 +1,7 @@
 import {useLayoutEffect, useRef} from 'react';
 import PropTypes from 'prop-types';
 import {ExamplesPropType} from './Examples.jsx';
+import {STAR_PATH} from '../utils/stars.js';
 import styles from './LevelOverview.module.css';
 
 const ROW_HEIGHT = 104; // constant vertical distance between exercise icons
@@ -25,7 +26,7 @@ const centerX = (level, i, count) => {
 };
 const centerY = (i) => ROW_HEIGHT * i + ROW_HEIGHT / 2;
 
-function ExerciseIcon({label, done}) {
+function ExerciseIcon({label, done, stars = 0}) {
     return (
         <svg className={styles.nodeIcon} viewBox="0 0 72 72" aria-hidden="true">
             <defs>
@@ -41,6 +42,14 @@ function ExerciseIcon({label, done}) {
             <ellipse cx="29" cy="22" rx="13" ry="4" fill="#fff" opacity="0.3"/>
             <text x="36" y="38" textAnchor="middle" fontSize="18" fontWeight="700"
                   fill="var(--accent-contrast)">{label}</text>
+            {stars > 0 && (
+                <g>
+                    {Array.from({length: stars}, (_, i) => (
+                        <path key={i} d={STAR_PATH} className={styles.nodeStar}
+                              transform={`translate(${36 - stars * 7 + i * 14} 54) scale(0.58)`}/>
+                    ))}
+                </g>
+            )}
             {done && (
                 <g>
                     <circle cx="58" cy="14" r="11" fill="#22c55e" stroke="var(--bg)" strokeWidth="3"/>
@@ -52,7 +61,7 @@ function ExerciseIcon({label, done}) {
     );
 }
 
-ExerciseIcon.propTypes = {label: PropTypes.string, done: PropTypes.bool};
+ExerciseIcon.propTypes = {label: PropTypes.string, done: PropTypes.bool, stars: PropTypes.number};
 
 function trailPath(level, i, count) {
     const x1 = centerX(level, i, count), y1 = centerY(i);
@@ -61,7 +70,7 @@ function trailPath(level, i, count) {
     return `M${x1} ${y1} C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}`;
 }
 
-export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop = null, onScrollChange}) {
+export function LevelOverview({examples, isCompleted, getStars = () => 0, onSelect, initialScrollTop = null, onScrollChange}) {
     const containerRef = useRef(null);
     const nextRef = useRef(null);
     const levels = Object.values(examples);
@@ -117,10 +126,10 @@ export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop
                                         left: `${((centerX(s, p, level.progressions.length) - NODE / 2) / WIDTH) * 100}%`,
                                         top: centerY(p) - NODE / 2,
                                     }}
-                                    aria-label={`Level ${s + 1}, exercise ${p + 1}: ${progression.introduced}${done ? ', finished' : ''}`}
+                                    aria-label={`Level ${s + 1}, exercise ${p + 1}: ${progression.introduced}${done ? ', finished' : ''}${done && getStars(s, p) ? `, ${getStars(s, p)} of 3 stars` : ''}`}
                                     onClick={() => onSelect(s, p)}
                                 >
-                                    <ExerciseIcon label={progression.introduced} done={done}/>
+                                    <ExerciseIcon label={progression.introduced} done={done} stars={done ? getStars(s, p) : 0}/>
                                 </button>
                             );
                         })}
@@ -134,6 +143,7 @@ export function LevelOverview({examples, isCompleted, onSelect, initialScrollTop
 LevelOverview.propTypes = {
     examples: ExamplesPropType.isRequired,
     isCompleted: PropTypes.func.isRequired,
+    getStars: PropTypes.func,
     onSelect: PropTypes.func.isRequired,
     initialScrollTop: PropTypes.number,
     onScrollChange: PropTypes.func,
