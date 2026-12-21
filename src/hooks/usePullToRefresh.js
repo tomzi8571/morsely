@@ -1,7 +1,8 @@
 import {useRef, useState} from 'react';
 
-const THRESHOLD = 80;
-const MAX_PULL = 120;
+const MAX_PULL = 50; // the indicator stops here, which is also where releasing reloads
+const THRESHOLD = MAX_PULL;
+const SHOW_AFTER = 20; // the first bit of the pull shows nothing
 const RESISTANCE = 0.5;
 
 // Pull down at the top of a scroll container to trigger `onRefresh`.
@@ -40,6 +41,8 @@ export function usePullToRefresh(containerRef, onRefresh) {
     return {
         pull,
         refreshing,
+        // 0 during the first SHOW_AFTER px, then 0 -> 1 until the pull stops at MAX_PULL
+        progress: refreshing ? 1 : Math.min(Math.max((pull - SHOW_AFTER) / (MAX_PULL - SHOW_AFTER), 0), 1),
         ready: pull >= THRESHOLD,
         handlers: {onTouchStart, onTouchMove, onTouchEnd, onTouchCancel: onTouchEnd},
     };

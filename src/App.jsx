@@ -18,6 +18,7 @@ import {StreakIcon} from "./components/StreakIcon.jsx";
 import {HighscoreIcon} from "./components/HighscoreIcon.jsx";
 import {RevealButton} from "./components/RevealButton.jsx";
 import {BottomBar} from './components/BottomBar.jsx';
+import {PullToRefresh} from './components/PullToRefresh.jsx';
 import {useServiceWorkerUpdater} from './components/useServiceWorkerUpdater.jsx';
 import {getLogger} from './logger';
 import MorseKeyIcon from './components/MorseKeySVG.jsx';
@@ -186,7 +187,7 @@ export function App({examples = Examples()}) {
     return (
         <>
             {addVersionInformation()}
-            <div className='app-container'>
+            <PullToRefresh className='app-container'>
                 {viewport.ViewPortStatsComponent()}
                 <div className='header allowClick'>
                     <div className="header-bar">
@@ -238,7 +239,7 @@ export function App({examples = Examples()}) {
                         refocusOnClose={shouldAutoFocus}
                     />
                 </div>
-            </div>
+            </PullToRefresh>
         </>
     )
 }
