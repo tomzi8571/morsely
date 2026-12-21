@@ -101,7 +101,7 @@
 }
 
 @keyframes particleBurst {
-    0% { opacity: 1; transform: translate(0, 0) scale(0.2) rotate(0); }
+    0% { opacity: 1; transform: translate(var(--sx), var(--sy)) scale(0.1) rotate(0); }
     70% { opacity: 1; }
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--scale, 1.5)) rotate(180deg); }
 }

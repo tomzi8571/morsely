@@ -8,9 +8,12 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const STAR_COUNT = STAR_THRESHOLDS.length;
 
 const PARTICLES = 16;
-// Burst radii (px) so the particles stay inside the ring
-const BURST_RX = 60;
-const BURST_RY = 38;
+// Burst end radii (px)
+const BURST_RX = 68;
+const BURST_RY = 50;
+// ...starting just outside the row of three stars
+const START_RX = 46;
+const START_RY = 20;
 const STAR_POP_MS = 500;
 const STAR_STAGGER_MS = 250;
 
@@ -75,9 +78,11 @@ export function AccuracyRing({percent, delay = 0, duration = 1400}) {
                                 return (
                                     <svg key={k} viewBox="0 0 24 24" className={styles.particle}
                                          style={{
+                                             '--sx': `${Math.round(Math.cos(angle) * START_RX)}px`,
+                                             '--sy': `${Math.round(Math.sin(angle) * START_RY)}px`,
                                              '--dx': `${Math.round(Math.cos(angle) * BURST_RX * reach)}px`,
                                              '--dy': `${Math.round(Math.sin(angle) * BURST_RY * reach)}px`,
-                                             '--scale': 0.8 + reach * 1.2, // farther particles grow bigger
+                                             '--scale': 1 + reach * 1.6, // farther particles grow bigger
                                              animationDelay: `${burstDelay}ms`,
                                          }}>
                                         <path d={STAR_PATH}/>
