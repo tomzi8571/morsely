@@ -57,7 +57,7 @@
 
 .star {
     fill: none;
-    stroke: var(--muted);
+    stroke: #d99a00;
     stroke-width: 1.5;
     stroke-linejoin: round;
 }
