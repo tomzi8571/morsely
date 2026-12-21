@@ -178,3 +178,46 @@ Implemented ideas, with their user story (see [user-stories](user-stories/)).
 ### Mobile viewport height and keyboard input fixes
 
 - [x] Done (US-01, US-02)
+
+## [Lesson Types]
+
+### Reading drill (next to the current "Learn" lessons)
+
+- **Strategy:** Keep practising reading Morse: repeat several fun words, later fun sentences. Used as the finisher of
+  every unit and as one extra lesson in between the other lessons. The current lesson type is called `learn`, the new
+  one `drill`. The type is set per lesson in `Examples.jsx` (`"type": "drill"`, default `learn`), together with the
+  words and sentences to repeat.
+- [ ] Planned
+
+### Pattern to letter / letter to pattern
+
+- **Strategy:** Show dots and dashes and let the user type the letter, or show a letter and let the user tap the
+  pattern on the on-screen key (reuses `MorseKeySVG`).
+- [ ] Planned
+
+### Flash drill and timed sprint
+
+- **Strategy:** One random letter of the unit at a time with a timer, and a 30 second sprint with a personal best per
+  profile.
+- [ ] Planned
+
+### Weak-letter review
+
+- **Strategy:** Build a review lesson from the letters the profile misses most, using the existing hint and keystroke
+  records.
+- [ ] Planned
+
+### Blind typing
+
+- **Strategy:** Hide the text after a short look and let the user type it from memory.
+- [ ] Planned
+
+### Match pairs and odd one out
+
+- **Strategy:** Match letters to patterns in a grid, or spot the wrong letter in a set of look-alikes (E/I, U/V).
+- [ ] Planned
+
+### Listen and choose
+
+- **Strategy:** Play a tone and let the user pick the letter from four options. Builds on Listen mode above.
+- [ ] Planned
