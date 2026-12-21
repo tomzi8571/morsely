@@ -15,24 +15,6 @@
     font-size: var(--fs-xl);
 }
 
-.accuracy {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.value {
-    font-size: var(--fs-3xl);
-    font-weight: 700;
-    color: var(--accent);
-}
-
-.label {
-    font-size: var(--fs-sm);
-    color: var(--muted);
-}
-
 .detail {
     margin: 0;
     font-size: var(--fs-sm);

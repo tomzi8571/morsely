@@ -1,19 +1,21 @@
 import PropTypes from 'prop-types';
 import {SuccessAnimation} from './SuccessAnimation.jsx';
+import {AccuracyRing} from './AccuracyRing.jsx';
 import styles from './LessonSummary.module.css';
 
-// Shown after each lesson. `Animation` can be replaced by any other component.
-export function LessonSummary({accuracy, correct, total, onNext, Animation = SuccessAnimation}) {
+// The accuracy ring starts once the (default) check mark animation has finished
+const ANIMATION_DURATION_MS = 1000;
+
+// Shown after each lesson. `Animation` can be replaced by any other component;
+// pass a matching `animationDuration` if it takes longer or shorter.
+export function LessonSummary({accuracy, correct, total, onNext, Animation = SuccessAnimation, animationDuration = ANIMATION_DURATION_MS}) {
     const Celebration = Animation;
     return (
         <main className={styles.summary} aria-label="Lesson summary">
             <Celebration/>
             <h2 className={styles.title}>Lesson complete!</h2>
-            <p className={styles.accuracy} aria-label={`Accuracy ${accuracy} percent`}>
-                <span className={styles.value}>{accuracy}%</span>
-                <span className={styles.label}>accuracy</span>
-            </p>
-            <p className={styles.detail}>{correct} of {total} keystrokes correct</p>
+            <AccuracyRing percent={accuracy} delay={animationDuration}/>
+            <p className={styles.detail}>{correct} / {total} letters</p>
             <button type="button" className={styles.next} onClick={onNext} autoFocus>Next lesson</button>
         </main>
     );
@@ -25,4 +27,5 @@ LessonSummary.propTypes = {
     total: PropTypes.number,
     onNext: PropTypes.func.isRequired,
     Animation: PropTypes.elementType,
+    animationDuration: PropTypes.number,
 };

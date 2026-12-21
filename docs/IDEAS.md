@@ -145,6 +145,20 @@ or PR, e.g. `- [x] Done (US-05, #7)`.
 - **Strategy:** Add unit/component tests and a Lighthouse check in CI; the repo has no tests today.
 - [ ] Planned
 
+## [Refactoring]
+
+### Statistics module (own component, persisted in localStorage)
+
+- **Strategy:** Move statistics out of `ExerciseStatusManager` (today only streak and high score in
+  `exerciseStatistics`) into its own module/hook (e.g. `useStatistics`) with a small storage layer.
+  It records all statistics of the whole application in `localStorage`, for every unit and exercise, so they can be
+  evaluated later (stats page, weak-letter heatmap, spaced repetition).
+- **Data to keep (per lesson attempt):** unit/progression/exercise, timestamp, duration, correct and total keystrokes
+  (accuracy), hints used, per-letter correct/wrong counts, streak and high score. Use a versioned schema so it can
+  be migrated, and keep the history append-only.
+- **Consumers:** lesson success page (US-10), stats page, achievements.
+- [ ] Planned
+
 ## [Done]
 
 Implemented ideas, with their user story (see [user-stories](user-stories/)).

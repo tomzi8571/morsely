@@ -10,7 +10,8 @@ Finishing a lesson drops the user straight back on the overview with no feedback
 
 ### Solution
 - Track keystrokes per lesson: accuracy = correct keystrokes / all keystrokes, rounded to a percentage (100% if none).
-- New `LessonSummary` page with a title, accuracy percentage and a "Next lesson" button that returns to the overview. The bottom bar is shown as on every page (US-08).
+- New `LessonSummary` page with a title, an animated accuracy ring and a "Next lesson" button that returns to the overview. The bottom bar is shown as on every page (US-08).
+- After the check mark animation finishes, the `AccuracyRing` fills from 0 to the achieved percentage (number counts up). Below it: `12 / 17 letters`.
 - The animation lives in its own `SuccessAnimation` component (animated SVG check mark with sparks). `LessonSummary` takes an `Animation` prop, so it can be swapped and other components added later.
 - Animation respects `prefers-reduced-motion`.
 
